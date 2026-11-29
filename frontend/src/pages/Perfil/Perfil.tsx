@@ -7,7 +7,6 @@ import { variaveisPaleta } from "../../pallete";
 import { IconeEngrenagem, IconeMais, IconeSair, IconeSeta } from "./IconesPerfil";
 import styles from "./Perfil.module.css";
 import { useUserData } from "../../hooks/useUserData";
-import { useAuth } from "../../hooks/useAuth";
 
 /*
  * Tela /app/profile: dados, histórico e configurações do usuário logado.
@@ -35,7 +34,7 @@ function CartaoUsuario({ perfil }: { perfil: DadosPerfil }) {
         { rotulo: "Scambos Abertos", valor: String(userData.relatorioUsuario?.anunciosAtivos.length) },
         { rotulo: "Scambos", valor: String(userData.relatorioUsuario?.quantidadeAnuncios) },
         { rotulo: "Avaliação", valor: `${estatisticas.avaliacao.toFixed(1)} ★`, },
-        
+
     ];
     return (
         <section className={`${styles.cartaoUsuario} ${styles.areaCartao}`}>
@@ -118,7 +117,6 @@ export default function Perfil() {
     // TODO(back-end): com a autenticação definida, encerrar a sessão antes de navegar
     // (ex.: POST api/auth/logout ou descartar o token) e limpar dados do usuário em memória.
     const sair = () => navigate("/login");
-    const {logout} = useAuth()
     const addDoacao = () => {navigate("/anuncio/create")}
 
 
@@ -130,7 +128,6 @@ export default function Perfil() {
                     <p className={styles.subtitulo}>Gerencie suas informações e histórico</p>
                 </div>
                 <span className={styles.logoMobile}>Scambo</span>
-                <button type="button" className={`${styles.botaoSair} ${styles.somenteDesktop}`} onClick={logout}>
                 <button type="button" className={`${styles.botaoSair} ${styles.somenteDesktop}`} onClick={addDoacao}>
                     Adicionar Doação
                 </button>
@@ -217,7 +214,7 @@ export default function Perfil() {
                                         ))}
                                     </div>}
                             </section>
-                            {/* 
+                            {/*
                             <section className={`${styles.secao} ${styles.areaConquistas}`}>
                                 <h3 className={styles.secaoTitulo}>Conquistas</h3>
                                 <div className={styles.conquistas}>
