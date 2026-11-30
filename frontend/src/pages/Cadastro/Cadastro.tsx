@@ -4,6 +4,8 @@ import { ScamboLogo } from "../../components/LogoScambo";
 import { useIsDesktop } from "../../hooks/useIsDesktop";
 import styles from "./Cadastro.module.css";
 import FormCadastro from "../../components/FormCadastro";
+import { ToastNotification } from "../../components/Toasts/ToastNotification";
+import InputFotoPerfil from "../../components/InputFotoPergfil/InputFotoPerfil";
 
 export default function Cadastro(){
   const navigate = useNavigate();
@@ -40,25 +42,12 @@ export default function Cadastro(){
       {/* Avatar */}
       <div className={styles.divAvatar}>
         <div className={styles.subdivAvatar}>
-          <div className={styles.iconFotoAvatar}
-            style={{ background: cores.drySage, border: `2.5px dashed ${cores.palmLeaf}` }}>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={cores.palmLeaf} strokeWidth="1.8" strokeLinecap="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="17 8 12 3 7 8" />
-              <line x1="12" y1="3" x2="12" y2="15" />
-            </svg>
-            <span style={{ fontFamily: fontes.sans, fontSize: 9, color: cores.palmLeaf, fontWeight: 700 }}>FOTO</span>
-          </div>
-          <div className={styles.btnAddFotoAvatar}
-            style={{ background: cores.sandyBrown }}>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round">
-              <path d="M12 5v14M5 12h14" />
-            </svg>
-          </div>
+          <InputFotoPerfil/>
         </div>
       </div>
+        
 
-     
+      <ToastNotification/> 
       <FormCadastro isDesktop={isDesktop}></FormCadastro>
       {!isDesktop && (
                 <p className="text-center" style={{fontFamily: fontes.sans, fontSize: 13, color: cores.palmLeaf }}>
