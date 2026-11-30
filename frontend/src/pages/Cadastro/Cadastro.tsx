@@ -7,23 +7,17 @@ import FormCadastro from "../../components/FormCadastro/FormCadastro";
 import { ToastNotification } from "../../components/Toasts/ToastNotification";
 import InputFotoPerfil from "../../components/InputFotoPerfil/InputFotoPerfil";
 import icon_template from "../../assets/icon_avatar_generico.jpg"
+import BotaoVoltarMobile from "../../components/BotaoVoltarMobile/BotaoVoltarMobile";
 
 export default function Cadastro(){
   const navigate = useNavigate();
   const isDesktop = useIsDesktop();
-  const teste = () => { console.log("eh"); }
   const tela = (
     <div className={styles.divPrincipal} style={{background: cores.bg}}>
       {/* Cabeçalho + btn voltar BtnVoltar */}
       {!isDesktop && (
         <div className={styles.divLogoMobile}>
-          <button onClick={() => navigate("/login")}
-            className={styles.btnCabecalhoMobile}
-            style={{ background: cores.card, border: `1.5px solid ${cores.drySage}` }}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={cores.dark} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M19 12H5M12 5l-7 7 7 7" />
-            </svg>
-          </button>
+          <BotaoVoltarMobile/>
           <ScamboLogo size={26} />
         </div>
       )}
