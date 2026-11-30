@@ -8,6 +8,7 @@ import { ToastNotification } from "../../components/Toasts/ToastNotification";
 import InputFotoPerfil from "../../components/InputFotoPerfil/InputFotoPerfil";
 import icon_template from "../../assets/icon_avatar_generico.jpg"
 import BotaoVoltarMobile from "../../components/BotaoVoltarMobile/BotaoVoltarMobile";
+import HeaderMobile from "../../components/HeaderMobile/HeaderMobile";
 
 export default function Cadastro(){
   const navigate = useNavigate();
@@ -16,10 +17,7 @@ export default function Cadastro(){
     <div className={styles.divPrincipal} style={{background: cores.bg}}>
       {/* Cabeçalho + btn voltar BtnVoltar */}
       {!isDesktop && (
-        <div className={styles.divLogoMobile}>
-          <BotaoVoltarMobile/>
-          <ScamboLogo size={26} />
-        </div>
+        <HeaderMobile/>
       )}
 
       {/*Texto criar conta*/} 
