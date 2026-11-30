@@ -130,11 +130,11 @@ export default function Perfil() {
                     <p className={styles.subtitulo}>Gerencie suas informações e histórico</p>
                 </div>
                 <span className={styles.logoMobile}>Scambo</span>
-                <button type="button" className={`${styles.botaoSair} ${styles.somenteDesktop}`} onClick={logout}>
+                
                 <button type="button" className={`${styles.botaoSair} ${styles.somenteDesktop}`} onClick={addDoacao}>
                     Adicionar Doação
                 </button>
-                <button type="button" className={`${styles.botaoSair} ${styles.somenteDesktop}`} onClick={sair}>
+                <button type="button" className={`${styles.botaoSair} ${styles.somenteDesktop}`} onClick={logout}>
                     <IconeSair />Sair
                 </button>
                 <button type="button" className={`${styles.botaoIcone} ${styles.somenteMobile}`} aria-label="Ir para configurações"
@@ -162,7 +162,7 @@ export default function Perfil() {
                     <div className={styles.grade}>
                         <div className={styles.coluna}>
                             <CartaoUsuario perfil={estado.dados} />
-                            <SobreMim bioInicial={estado.dados.usuario.bio ?? ""} />
+                            {/* <SobreMim bioInicial={estado.dados.usuario.bio ?? ""} /> */}
 
                             <section ref={configuracoesRef} className={`${styles.secao} ${styles.areaConfig}`}>
                                 <h3 className={styles.secaoTitulo}>Configurações</h3>
