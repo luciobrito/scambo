@@ -1,10 +1,11 @@
 import { useMemo, useState } from "react";
-import useProdutos from "../../hooks/useProdutos";
-import { CATEGORIAS, normalizarTexto, type Categoria, type Produto } from "../../services/anuncios";
+import { CATEGORIAS, normalizarTexto, type Categoria } from "../../services/anuncios";
 import { pallete, variaveisPaleta } from "../../pallete";
 import ProdutoCard from "./ProdutoCard";
 import { IconeBusca, IconeSino } from "./IconesProdutos";
 import styles from "./Produtos.module.css";
+import { useAnuncios } from "../../hooks/useAnuncios";
+import type { Anuncio } from "../../types/Anuncio";
 
 /*
  * Tela /app/products: feed de itens disponíveis para scambo.
@@ -19,12 +20,12 @@ import styles from "./Produtos.module.css";
 type Filtro = Categoria | "Todos";
 const FILTROS: Filtro[] = ["Todos", ...CATEGORIAS];
 
-function filtrarProdutos(produtos: Produto[], filtro: Filtro, busca: string) {
+function filtrarProdutos(produtos: Anuncio[], filtro: Filtro, busca: string) {
     const termo = normalizarTexto(busca);
     return produtos.filter(p => {
-        if (filtro !== "Todos" && p.categoria !== filtro) return false;
+        if (filtro !== "Todos" && p.modalidade !== filtro) return false;
         if (!termo) return true;
-        return [p.titulo, p.descricao, p.localizacao ?? "", p.categoria, p.doador ?? ""]
+        return [p.titulo, p.descricao, p.modalidade, p.anunciante.nome ?? ""]
             .some(campo => normalizarTexto(campo).includes(termo));
     });
 }
@@ -34,21 +35,21 @@ function textoQuantidade(total: number) {
 }
 
 export default function Produtos() {
-    const { estado, recarregar } = useProdutos();
+    const {anuncios, estado,recarregar, criarNovoChat, estadoRequisicao, limparEstadoRequisicao} = useAnuncios()
+    //const { estado, recarregar } = useProdutos();
     const [filtro, setFiltro] = useState<Filtro>("Todos");
     const [busca, setBusca] = useState("");
     const [buscaAberta, setBuscaAberta] = useState(false);
     const [escolhido, setEscolhido] = useState<number | null>(null);
 
-    const produtos = useMemo(() => estado.status === 'sucesso' ? estado.produtos : [], [estado]);
-    const visiveis = useMemo(() => filtrarProdutos(produtos, filtro, busca), [produtos, filtro, busca]);
+    const produtos = useMemo(() => estado === 'sucesso' ? anuncios : [], [estado]);
+    const visiveis = useMemo(() => filtrarProdutos(anuncios, filtro, busca), [produtos, filtro, busca]);
     const produtoEscolhido = produtos.find(p => p.id === escolhido);
 
-    const alternar = (id: number) => setEscolhido(atual => atual === id ? null : id);
+    const alternar = (id: number) => {limparEstadoRequisicao(); setEscolhido(atual => atual === id ? null : id);}
     const limparFiltros = () => { setBusca(""); setFiltro("Todos"); };
-
-    const subtitulo = estado.status === 'carregando' ? "Carregando itens..."
-        : estado.status === 'erro' ? "Itens indisponíveis no momento"
+    const subtitulo = estado === 'carregando' ? "Carregando itens..."
+        : estado === 'erro' ? "Itens indisponíveis no momento"
         : textoQuantidade(produtos.length);
 
     return (
@@ -87,7 +88,7 @@ export default function Produtos() {
                     <div className={styles.bannerCirculo} />
                     <p className={styles.bannerTitulo}>Faça seu scambo hoje! 🌿</p>
                     <p className={styles.bannerTexto}>
-                        {estado.status === 'sucesso' && produtos.length > 0
+                        {estado === 'sucesso' && produtos.length > 0
                             ? `${produtos.length} ${produtos.length === 1 ? "item esperando" : "itens esperando"} por você`
                             : "Doe, troque e dê uma nova vida aos objetos"}
                     </p>
@@ -102,29 +103,29 @@ export default function Produtos() {
                 </div>
             </section>
 
-            <main className={styles.conteudo} aria-busy={estado.status === 'carregando'}>
-                {estado.status === 'carregando' && (
+            <main className={styles.conteudo} aria-busy={estado === 'carregando'}>
+                {estado === 'carregando' && (
                     <div className={styles.grade} aria-label="Carregando itens">
                         {[0, 1, 2, 3].map(i => <div key={i} className={styles.esqueleto} />)}
                     </div>
                 )}
 
-                {estado.status === 'erro' && (
+                {estado === 'erro' && (
                     <div className={styles.aviso} role="alert">
                         <p className={styles.avisoTitulo}>Ops, algo deu errado</p>
-                        <p className={styles.avisoTexto}>{estado.mensagem}</p>
+                        <p className={styles.avisoTexto}>{estado}</p>
                         <button type="button" className={styles.botaoAviso} onClick={recarregar}>Tentar novamente</button>
                     </div>
                 )}
 
-                {estado.status === 'sucesso' && produtos.length === 0 && (
+                {estado === 'sucesso' && produtos.length === 0 && (
                     <div className={styles.aviso}>
                         <p className={styles.avisoTitulo}>Nenhum item disponível</p>
                         <p className={styles.avisoTexto}>Ainda não há itens publicados para scambo. Volte mais tarde!</p>
                     </div>
                 )}
 
-                {estado.status === 'sucesso' && produtos.length > 0 && visiveis.length === 0 && (
+                {estado === 'sucesso' && produtos.length > 0 && visiveis.length === 0 && (
                     <div className={styles.aviso}>
                         <p className={styles.avisoTitulo}>Nenhum item encontrado</p>
                         <p className={styles.avisoTexto}>Tente outro termo de busca ou categoria.</p>
@@ -134,8 +135,8 @@ export default function Produtos() {
 
                 {visiveis.length > 0 && (
                     <div className={styles.grade}>
-                        {visiveis.map(p => (
-                            <ProdutoCard key={p.id} produto={p} escolhido={escolhido === p.id} onAlternar={() => alternar(p.id)} />
+                        {anuncios.map(p => (
+                            <ProdutoCard key={p.id} anuncio={p} escolhido={escolhido === p.id} onAlternar={() => alternar(p.id)} />
                         ))}
                     </div>
                 )}
@@ -152,8 +153,10 @@ export default function Produtos() {
                         {/* TODO(back-end): POST api/chat/conversas { anuncioId } -> 201/200 Conversa
                             (docs/CONTRATO_API.md). Com a resposta, navegar para /app/chat abrindo a
                             conversa retornada. Até o endpoint existir, o botão fica desabilitado. */}
-                        <button type="button" className={styles.botaoConfirmar} disabled title="Envio de proposta de scambo em breve">
-                            Confirmar Scambo
+                        <button type="button" className={styles.botaoConfirmar} onClick={()=> criarNovoChat(escolhido ?? 0)} disabled={estadoRequisicao != null} title="Envio de proposta de scambo em breve">
+                            {
+                                estadoRequisicao == null ? "Confirmar Scambo" : estadoRequisicao.status =="erro" ? estadoRequisicao.mensagem : ""
+                            }
                         </button>
                     </div>
                 </div>

@@ -1,5 +1,5 @@
 import axios from 'axios';
-import React, { useEffect, useState, type ChangeEvent, type SubmitEvent, type SubmitEventHandler } from 'react';
+import {  useState, type ChangeEvent, type SubmitEvent } from 'react';
 import type { Usuario } from "../types/Usuario";
 
 interface IAnuncio {
@@ -38,8 +38,9 @@ export function useAnuncio() {
             //             anuncianteId: usuario.id,
             //         })
             // }
-            const request = await axios.post(import.meta.env.VITE_API_URL + "api/anuncio", anuncioData)
-            console.log(request.statusText)
+            //const request = await axios.post(import.meta.env.VITE_API_URL + "api/anuncio123", anuncioData)
+            //console.log(request.statusText)
+            console.log(anuncioData)
         }
         catch (error) {
             if(axios.isAxiosError(error)) {
