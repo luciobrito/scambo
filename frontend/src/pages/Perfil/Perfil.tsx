@@ -8,6 +8,7 @@ import { IconeEngrenagem, IconeMais, IconeSair, IconeSeta } from "./IconesPerfil
 import styles from "./Perfil.module.css";
 import { useUserData } from "../../hooks/useUserData";
 import { useAuth } from "../../hooks/useAuth";
+import { useIsDesktop } from "../../hooks/useIsDesktop";
 
 /*
  * Tela /app/profile: dados, histórico e configurações do usuário logado.
@@ -22,8 +23,8 @@ import { useAuth } from "../../hooks/useAuth";
 // TODO(back-end): itens sem tela nem endpoint definidos (preferências de notificação,
 // privacidade e localização). Ficam desabilitados até existirem.
 const CONFIGURACOES = [
-    { icone: "🔔", rotulo: "Notificações" },
-    { icone: "🔒", rotulo: "Privacidade" },
+    // { icone: "🔔", rotulo: "Notificações" },
+    // { icone: "🔒", rotulo: "Privacidade" },
     { icone: "📍", rotulo: "Localização" },
     { icone: "❓", rotulo: "Ajuda e Suporte" },
 ];
@@ -120,7 +121,18 @@ export default function Perfil() {
     const sair = () => navigate("/login");
     const {logout} = useAuth()
     const addDoacao = () => {navigate("/anuncio/create")}
+    const isDesktop = useIsDesktop()
 
+    const btnAdicionarDoacao = (
+        <>
+            {!isDesktop && <button type="button" className={`${styles.botaoAdicionarDoacao} ${styles.botaoAdicionarDoacaoMobile} ${styles.somenteMobile}`} onClick={addDoacao}>
+                Adicionar Doação
+            </button>}
+            {isDesktop && <button type="button" className={`${styles.botaoAdicionarDoacao} ${styles.somenteDesktop}`} onClick={addDoacao}>
+                Adicionar Doação
+            </button>}
+        </>
+    )
 
     return (
         <div className={styles.pagina} style={variaveisPaleta}>
@@ -131,9 +143,7 @@ export default function Perfil() {
                 </div>
                 <span className={styles.logoMobile}>Scambo</span>
                 
-                <button type="button" className={`${styles.botaoSair} ${styles.somenteDesktop}`} onClick={addDoacao}>
-                    Adicionar Doação
-                </button>
+                {isDesktop && btnAdicionarDoacao}
                 <button type="button" className={`${styles.botaoSair} ${styles.somenteDesktop}`} onClick={logout}>
                     <IconeSair />Sair
                 </button>
@@ -163,7 +173,7 @@ export default function Perfil() {
                         <div className={styles.coluna}>
                             <CartaoUsuario perfil={estado.dados} />
                             {/* <SobreMim bioInicial={estado.dados.usuario.bio ?? ""} /> */}
-
+                            
                             <section ref={configuracoesRef} className={`${styles.secao} ${styles.areaConfig}`}>
                                 <h3 className={styles.secaoTitulo}>Configurações</h3>
                                 <div className={styles.lista}>
@@ -199,6 +209,10 @@ export default function Perfil() {
                             )}
 
                             <section className={`${styles.secao} ${styles.areaHistorico}`}>
+                                {!isDesktop && (
+                                    <div style={{margin: "0.5rem"}}>
+                                        {btnAdicionarDoacao}
+                                    </div>)}
                                 <h3 className={styles.secaoTitulo}>Histórico de Scambos</h3>
                                 {estado.dados.historico.length === 0
                                     ? <p className={styles.avisoTexto}>Você ainda não concluiu nenhum scambo.</p>
@@ -232,7 +246,7 @@ export default function Perfil() {
                             </section>*/}
                         </div>
 
-                        <button type="button" className={`${styles.botaoSair} ${styles.botaoSairMobile} ${styles.somenteMobile}`} onClick={sair}>
+                        <button type="button" className={`${styles.botaoSair} ${styles.botaoSairMobile} ${styles.somenteMobile}`} onClick={logout}>
                             Sair da conta
                         </button>
                     </div>
