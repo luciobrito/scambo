@@ -7,6 +7,7 @@ import Input from "../../components/Input/Input";
 import { IconeCadeado, IconeEmail } from "../../components/Icones/IconesInput";
 import { useAuth } from "../../hooks/useAuth";
 import Botao from "../../components/Botao";
+import  {ToastNotification}  from "../../components/Toasts/ToastNotification";
 
 export default function LoginScreen() {
   const navigate = useNavigate();
@@ -23,6 +24,7 @@ export default function LoginScreen() {
 
           {/* Form – shared between desktop and mobile */}
           <div className="login-form">
+            <ToastNotification/>        
             <div className="title-block">
               {/* Placeholder for Scambo logo – desktop size (visible on mobile as part of form) */}
               <div className="logo-desktop">Scambo</div>

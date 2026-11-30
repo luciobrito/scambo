@@ -2,6 +2,7 @@ import axios from "axios"
 import { useEffect, useState, type ChangeEvent, type SubmitEvent } from "react"
 import { checkAuth } from "../utils/isAuth"
 import { useNavigate } from "react-router"
+import { showAllToasts, showErrorToast } from "../components/Toasts/ToastNotification"
 
 interface ILoginData {
     email: string,
@@ -40,6 +41,7 @@ export function useAuth() {
         setLoginData((dadosMantidos) => ({ ...dadosMantidos, [name]: value }))
     }
     const handleLogin = async () => {
+        let errorMsg
         setError(null)
         try {
             setIsLoading(true)
@@ -49,8 +51,10 @@ export function useAuth() {
         catch (error ) {
             if(axios.isAxiosError(error))
                 if(error.status == 401)
-                    setError("Email ou senha incorretos.")
-                else setError("Não foi possível efetuar login.")
+                    errorMsg = "Email ou senha incorretos."
+                else errorMsg = "Não foi possível efetuar login."
+            showErrorToast(errorMsg)
+            setError(errorMsg)
         }
         finally{
             setIsLoading(false)
@@ -66,6 +70,7 @@ export function useAuth() {
         setCadastroData((dadosMantidos) => ({ ...dadosMantidos, [name]: value }))
     }
     const handleCadastro = async(e : SubmitEvent<HTMLFormElement>) =>{
+        let errorMsg
         e.preventDefault()
         setError(null)
         try {
@@ -77,9 +82,11 @@ export function useAuth() {
             if(axios.isAxiosError(error)){
                 console.log(error.response?.data.message)
                 if(error.status == 401)
-                    setError("Email ou senha incorretos.")
-                else setError(error.response?.data.message)
-}
+                    errorMsg = "Email ou senha incorretos."
+                else errorMsg = error.response?.data.message
+                showErrorToast(errorMsg)
+                setError(errorMsg)
+                }
             }
         finally{
             setIsLoading(false)
