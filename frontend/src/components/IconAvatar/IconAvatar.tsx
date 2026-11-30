@@ -3,14 +3,18 @@ import styles from "./IconAvatar.module.css";
 import { cores } from "../../lib/pallete";
 
 interface IconAvatarProps {
-
+    imgUrl?: string
 }
 
+export function resetIcon () {
+      const preview = document.getElementById('preview') as HTMLImageElement;
+      preview.src = icon_avatar
+}
 
-export default function IconAvatar () {
+export default function IconAvatar ({imgUrl}: IconAvatarProps) {
     const icon = (
         <>
-        <img src={icon_avatar} 
+        <img id = "preview" src={icon_avatar} 
             className={styles.iconFotoAvatar} 
             style={{ background: cores.drySage, border: `3px dashed ${cores.palmLeaf}` }}>
         </img>
