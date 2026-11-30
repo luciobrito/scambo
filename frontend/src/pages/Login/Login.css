@@ -168,7 +168,9 @@ body,
   font-weight: 800;
   letter-spacing: -1.5px;
   font-size: 2.875rem; /* 46px */
-  color: #fff;
+  color: #6CAE75;
+  align-self: center;
+  margin-bottom: 1rem;
 }
 .login-tagline {
   font-family: sans-serif;
@@ -234,7 +236,7 @@ body,
   align-items: flex-start;
   margin-top: 2rem;
 }
-.login-title {
+.login-title-desktop {
   font-family: serif;
   font-style: italic;
   font-weight: 800;
@@ -244,10 +246,28 @@ body,
   line-height: 1.2;
   margin-top: 0;
 }
-.login-subtitle {
+.login-subtitle-desktop {
   font-family: sans-serif;
   font-size: 0.8125rem; /* 13px */
   color: #A3C27D; /* pale leaf */
+}
+
+.login-title-mobile {
+  font-family: serif;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  font-size: 1.5rem; /* 24px */
+  color: #000;
+  line-height: 1.2;
+  margin-top: 0;
+  align-self: center;
+}
+.login-subtitle-mobile {
+  font-family: sans-serif;
+  font-size: 0.8125rem; /* 13px */
+  color: #A3C27D; /* pale leaf */
+  align-self: center;
 }
 
 /* Input field */
@@ -298,11 +318,11 @@ body,
 }
 
 /* Forgot password */
-.forgot-password {
+.forgot-password-desktop {
   display: flex;
   justify-content: flex-end;
 }
-.forgot-password-button {
+.forgot-password-button-desktop {
   font-family: sans-serif;
   font-size: 0.75rem; /* 12px */
   color: #6CAE75; /* sage green */
@@ -311,6 +331,22 @@ body,
   border: none;
   cursor: pointer;
   padding: 0;
+}
+.forgot-password-mobile {
+  display: flex;
+  justify-content: center;
+  align-content: center;
+}
+.forgot-password-button-mobile {
+  font-family: sans-serif;
+  font-size: 0.75rem; /* 12px */
+  color: #6CAE75; /* sage green */
+  font-weight: 600;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.2rem;
+  align-self: center;
 }
 
 /* Primary button */
