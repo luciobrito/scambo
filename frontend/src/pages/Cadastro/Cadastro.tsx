@@ -5,11 +5,13 @@ import { useIsDesktop } from "../../hooks/useIsDesktop";
 import styles from "./Cadastro.module.css";
 import FormCadastro from "../../components/FormCadastro";
 import { ToastNotification } from "../../components/Toasts/ToastNotification";
-import InputFotoPerfil from "../../components/InputFotoPergfil/InputFotoPerfil";
+import InputFotoPerfil from "../../components/InputFotoPerfil/InputFotoPerfil";
+import icon_template from "../../assets/icon_avatar_generico.jpg"
 
 export default function Cadastro(){
   const navigate = useNavigate();
   const isDesktop = useIsDesktop();
+  const teste = () => { console.log("eh"); }
   const tela = (
     <div className={styles.divPrincipal} style={{background: cores.bg}}>
       {/* Cabeçalho + btn voltar BtnVoltar */}
@@ -43,6 +45,7 @@ export default function Cadastro(){
       <div className={styles.divAvatar}>
         <div className={styles.subdivAvatar}>
           <InputFotoPerfil/>
+          
         </div>
       </div>
         
