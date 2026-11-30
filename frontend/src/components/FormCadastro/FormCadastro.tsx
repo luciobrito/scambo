@@ -1,12 +1,12 @@
-import { InputField } from "./InputField";
+import { InputField } from "../InputField";
 import { useNavigate } from "react-router";
-import { fontes, cores } from "../lib/pallete";
+import { fontes, cores } from "../../lib/pallete";
 import styles from "./FormCadastro.module.css"
-import { useAuth } from "../hooks/useAuth";
-import Botao from "./Botao";
+import { useAuth } from "../../hooks/useAuth";
+import Botao from "../Botao";
 import "./FormCadastro.module.css"
-import { ToastNotification,showAllToasts } from "./Toasts/ToastNotification";
-import InputFotoPerfil from "./InputFotoPerfil/InputFotoPerfil";
+import { ToastNotification,showAllToasts } from "../Toasts/ToastNotification";
+import InputFotoPerfil from "../InputFotoPerfil/InputFotoPerfil";
 
 interface FormCadastroProps {
     isDesktop: boolean

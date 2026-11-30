@@ -3,7 +3,7 @@ import { cores, fontes } from "../../lib/pallete";
 import { ScamboLogo } from "../../components/LogoScambo";
 import { useIsDesktop } from "../../hooks/useIsDesktop";
 import styles from "./Cadastro.module.css";
-import FormCadastro from "../../components/FormCadastro";
+import FormCadastro from "../../components/FormCadastro/FormCadastro";
 import { ToastNotification } from "../../components/Toasts/ToastNotification";
 import InputFotoPerfil from "../../components/InputFotoPerfil/InputFotoPerfil";
 import icon_template from "../../assets/icon_avatar_generico.jpg"
