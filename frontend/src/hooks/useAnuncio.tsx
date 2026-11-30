@@ -1,6 +1,7 @@
 import axios from 'axios';
 import React, { useEffect, useState, type ChangeEvent, type SubmitEvent, type SubmitEventHandler } from 'react';
 import type { Usuario } from "../types/Usuario";
+import { showErrorToast, showSuccessToast } from '../components/Toasts/ToastNotification';
 
 interface IAnuncio {
     id?: number,
@@ -39,13 +40,14 @@ export function useAnuncio() {
             //         })
             // }
             const request = await axios.post(import.meta.env.VITE_API_URL + "api/anuncio", anuncioData)
-            console.log(request.statusText)
+            showSuccessToast(request.statusText)
         }
         catch (error) {
             if(axios.isAxiosError(error)) {
                 console.log(error.code)
                 console.log(error.status)
             }
+            showErrorToast(error)
         }
         finally {
             setIsLoading(false)

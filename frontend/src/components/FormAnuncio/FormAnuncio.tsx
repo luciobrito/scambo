@@ -6,6 +6,7 @@ import { useAnuncio } from "../../hooks/useAnuncio";
 import { useUserData } from "../../hooks/useUserData";
 import styles from "./FormAnuncio.module.css";
 import type { Usuario } from "../../types/Usuario";
+import { showAllToasts, showErrorToast } from "../Toasts/ToastNotification";
 
 interface FormCadastroProps {
     
@@ -18,6 +19,8 @@ export default function FormAnuncio({}: FormCadastroProps) {
     const handleOnSubmit = (event: SubmitEvent<HTMLFormElement>) => {
         if (usuario != undefined)
             handleCriarAnuncio(event, usuario)
+        else
+            showErrorToast("ERRO")
     }
 
     const teste = (event: SubmitEvent<HTMLFormElement>) => {
@@ -25,6 +28,8 @@ export default function FormAnuncio({}: FormCadastroProps) {
         console.log("foi")
     } 
     const form = (
+        <>
+        
         <form id="formAnuncio" onSubmit={handleOnSubmit} className={styles.gridForms1} >
             <div className={styles.divInputs}>
                 <InputField label={"Titulo"} name="titulo" onChange={handleInputCriarAnuncio}/>
@@ -49,6 +54,7 @@ export default function FormAnuncio({}: FormCadastroProps) {
                 </Botao>
             </div>
         </form>
+        </>
     )
     
     return form;
