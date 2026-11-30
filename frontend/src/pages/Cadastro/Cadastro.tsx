@@ -41,15 +41,6 @@ export default function Cadastro(){
         </p>
       </div>
 
-      {/* Avatar */}
-      <div className={styles.divAvatar}>
-        <div className={styles.subdivAvatar}>
-          <InputFotoPerfil/>
-          
-        </div>
-      </div>
-        
-
       <ToastNotification/> 
       <FormCadastro isDesktop={isDesktop}></FormCadastro>
       {!isDesktop && (

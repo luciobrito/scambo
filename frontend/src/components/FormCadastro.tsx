@@ -6,6 +6,7 @@ import { useAuth } from "../hooks/useAuth";
 import Botao from "./Botao";
 import "./FormCadastro.module.css"
 import { ToastNotification,showAllToasts } from "./Toasts/ToastNotification";
+import InputFotoPerfil from "./InputFotoPerfil/InputFotoPerfil";
 
 interface FormCadastroProps {
     isDesktop: boolean
@@ -16,8 +17,17 @@ export default function FormCadastro({isDesktop}: FormCadastroProps) {
     const navigate = useNavigate();
 
     const form = (
+        <>
         <form  onSubmit={handleCadastro} id="formCadastro" className={styles.mainFormsStyle}>
+
+            {/* Avatar */}
+            <div className={styles.divAvatar}>
+                <div className={styles.subdivAvatar}>
+                <InputFotoPerfil/>
+                </div>
+            </div>  
             
+      
             <div className={isDesktop ? styles.gridForms1 : styles.gridForms2}>
                 
                 <InputField label="Nome completo" placeholder="Seu nome" name="nome"  onChange={handleCadastroInput}
@@ -64,6 +74,7 @@ export default function FormCadastro({isDesktop}: FormCadastroProps) {
                 {error}
             </div>
         </form>
+        </>
     );
 
     return form;
