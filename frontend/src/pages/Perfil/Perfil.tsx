@@ -71,7 +71,7 @@ function SobreMim({ bioInicial }: { bioInicial: string }) {
     const [rascunho, setRascunho] = useState(bioInicial);
     const [salvando, setSalvando] = useState(false);
     const [erro, setErro] = useState<string | null>(null);
-
+  
     async function salvar() {
         setSalvando(true);
         setErro(null);
@@ -121,7 +121,7 @@ export default function Perfil() {
     const sair = () => navigate("/login");
     const addDoacao = () => {navigate("/anuncio/create")}
     const isDesktop = useIsDesktop()
-
+  const {logout} = useAuth();
     const btnAdicionarDoacao = (
         <>
             {!isDesktop && <button type="button" className={`${styles.botaoAdicionarDoacao} ${styles.botaoAdicionarDoacaoMobile} ${styles.somenteMobile}`} onClick={addDoacao}>
