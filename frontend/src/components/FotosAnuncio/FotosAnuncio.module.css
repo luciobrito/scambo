@@ -1,0 +1,29 @@
+.container {
+    display: flex;
+    scroll-behavior: smooth;
+    margin: 0.7rem;
+    padding: 0.7rem;
+    align-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.foto_mobile {
+    flex: 0 0 auto; 
+    width: 15rem;
+    margin: 0.5rem;
+    border: 1px solid black;
+    border-radius: 5px;
+    user-select: none;
+    pointer-events: none;
+}
+
+.foto_desktop {
+    flex: 0 0 auto; 
+    width: 20rem;
+    margin: 0.5rem;
+    border: 1px solid rgb(255, 0, 0);
+    border-radius: 5px;
+    user-select: none;
+    pointer-events: none;
+}

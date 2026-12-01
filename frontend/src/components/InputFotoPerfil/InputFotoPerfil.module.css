@@ -1,0 +1,27 @@
+.btnAddFotoAvatar {
+  border: 2px solid #bb8d62;
+  position: absolute;
+  bottom: -0.25rem; /* -4px */
+  right: -0.25rem; /* -4px */
+  width: 1.5rem; /* 24px */
+  height: 1.5rem; /* 24px */
+  border-radius: 9999px; /* fully rounded / circle */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnRemoveFotoAvatar {
+  border: 2px solid #773c14;
+  background-color: #b13333;
+  position: absolute;
+  bottom: 1.25rem; /* -4px */
+  right: -1rem; /* -4px */
+  width: 1.5rem; /* 24px */
+  height: 1.5rem; /* 24px */
+  border-radius: 9999px; /* fully rounded / circle */
+  display: flex;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+}

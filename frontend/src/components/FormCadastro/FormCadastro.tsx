@@ -1,10 +1,13 @@
-import { InputField } from "./InputField";
+import { InputField } from "../InputField";
 import { useNavigate } from "react-router";
-import { fontes, cores } from "../lib/pallete";
+import { fontes, cores } from "../../lib/pallete";
 import styles from "./FormCadastro.module.css"
-import { useAuth } from "../hooks/useAuth";
-import Botao from "./Botao";
+import { useAuth } from "../../hooks/useAuth";
+import Botao from "../Botao";
 import "./FormCadastro.module.css"
+import { ToastNotification,showAllToasts } from "../Toasts/ToastNotification";
+import InputFotoPerfil from "../InputFotoPerfil/InputFotoPerfil";
+
 interface FormCadastroProps {
     isDesktop: boolean
 };
@@ -14,8 +17,17 @@ export default function FormCadastro({isDesktop}: FormCadastroProps) {
     const navigate = useNavigate();
 
     const form = (
-        
+        <>
         <form  onSubmit={handleCadastro} id="formCadastro" className={styles.mainFormsStyle}>
+
+            {/* Avatar */}
+            <div className={styles.divAvatar}>
+                <div className={styles.subdivAvatar}>
+                <InputFotoPerfil/>
+                </div>
+            </div>  
+            
+      
             <div className={isDesktop ? styles.gridForms1 : styles.gridForms2}>
                 
                 <InputField label="Nome completo" placeholder="Seu nome" name="nome"  onChange={handleCadastroInput}
@@ -48,11 +60,11 @@ export default function FormCadastro({isDesktop}: FormCadastroProps) {
             </div>
             <div className={isDesktop ? styles.divBotoes1 : styles.divBotoes2}>
                 {isDesktop && (
-                <button onClick={() => navigate("/login")}
+                    <button onClick={() => navigate("/login")}
                     className={styles.btn}
                     style={{ fontFamily: fontes.sans, fontSize: 14, background: "transparent", color: cores.palmLeaf, border: `1.5px solid ${cores.drySage}`, cursor: "pointer" }}>
                     Já tenho conta
-                </button>
+                    </button>
                 )}
                 <Botao carregando={isLoading}  type="submit"  className={styles.btn} style={{ fontFamily: fontes.sans, fontSize: 15, background: cores.sandyBrown, color: "#fff", border: "none", cursor: "pointer", boxShadow: `0 6px 20px rgba(245,166,91,0.45)` }}>
                 Criar conta
@@ -62,6 +74,7 @@ export default function FormCadastro({isDesktop}: FormCadastroProps) {
                 {error}
             </div>
         </form>
+        </>
     );
 
     return form;

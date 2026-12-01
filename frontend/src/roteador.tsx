@@ -50,7 +50,7 @@ export const roteador = createBrowserRouter([
 async function guestMiddleware(){
     
     if(checkAuth()){
-        throw redirect('/app')
+        throw redirect('/app/products')
     }
     
 }
