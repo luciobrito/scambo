@@ -18,7 +18,7 @@ export default function NovoAnuncio(){
             {isDesktop && (
                 <ScamboLogo size={52}/>
             )}
-            <div className={styles.divPrincipal} style={{backgroundColor: cores.bg}}>
+            <div className={styles.subDiv} style={{backgroundColor: cores.bg}}>
                 <h2 style={
                     { fontFamily: fontes.serif, fontWeight: 700, fontSize: isDesktop ? 32 : 26, color: cores.dark, lineHeight: 1.2, marginTop: isDesktop ? 16 : 0 }
                     }>

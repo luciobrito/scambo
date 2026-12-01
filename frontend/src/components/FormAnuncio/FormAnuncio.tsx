@@ -32,8 +32,8 @@ export default function FormAnuncio({isDesktop}: FormCadastroProps) {
     } 
     const form = (
         <>
-        <form id="formAnuncio" onSubmit={handleOnSubmit} className={isDesktop ? styles.main_grid_desktop : styles.main_grid_mobile} >
-            <div className={styles.divInputs}>
+        <form id="formAnuncio" onSubmit={handleOnSubmit} className={isDesktop ? styles.main_grid_desktop : styles.main_grid_mobile}  >
+            <div className={styles.divInputs} >
                 <InputField label={"Titulo"} name="titulo" onChange={handleInputCriarAnuncio}/>
                 {/* <InputField label={"Descricao"} name="descricao" onChange={handleInputCriarAnuncio}/> */}
                 <label style={{ fontFamily: fontes.sans, fontSize: 11, fontWeight: 700, color: cores.palmLeaf, letterSpacing: "0.06em", textTransform: "uppercase" }}>Descricao</label>
