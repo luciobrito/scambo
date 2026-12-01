@@ -13,12 +13,12 @@ interface ProdutoCardProps {
 export default function ProdutoCard({ escolhido, onAlternar, anuncio }: ProdutoCardProps) {
     const [imagemFalhou, setImagemFalhou] = useState(false);
     const tempo = anuncio.dataPublicacao ? tempoDesde(new Date(anuncio.dataPublicacao)) : undefined;
-
+    const urlImagemAnuncio = `${import.meta.env.VITE_API_URL}api/imagens/${anuncio.urlImagem}` 
     return (
         <article className={`${styles.card} ${escolhido ? styles.cardEscolhido : ""}`}>
             <div className={styles.cardMidia}>
-                {anuncio.imagemUrl && !imagemFalhou
-                    ? <img src={anuncio.imagemUrl} alt={anuncio.titulo} loading="lazy" onError={() => setImagemFalhou(true)} />
+                {anuncio.urlImagem && !imagemFalhou
+                    ? <img src={urlImagemAnuncio} alt={anuncio.titulo} loading="lazy" onError={() => setImagemFalhou(true)} />
                     : <div className={styles.semImagem}><IconeImagem /></div>}
                 <div className={styles.cardGradiente} />
                 <span className={styles.cardTag}>{anuncio.modalidade}</span>

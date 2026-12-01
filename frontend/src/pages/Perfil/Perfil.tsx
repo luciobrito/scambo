@@ -122,7 +122,6 @@ export default function Perfil() {
     const {logout} = useAuth()
     const addDoacao = () => {navigate("/anuncio/create")}
     const isDesktop = useIsDesktop()
-  const {logout} = useAuth();
     const btnAdicionarDoacao = (
         <>
             {!isDesktop && <button type="button" className={`${styles.botaoAdicionarDoacao} ${styles.botaoAdicionarDoacaoMobile} ${styles.somenteMobile}`} onClick={addDoacao}>
