@@ -13,14 +13,6 @@ export default function NovoAnuncio(){
     const form = (
     <>
         <div className={styles.divPrincipal}  style={{background: cores.bg}}>
-            {/* <header className={styles.headerCustom} style={variaveisPaleta}>
-                    {!isDesktop && (
-                <HeaderMobile/>
-                )}
-                {isDesktop && (
-                    <ScamboLogo size={52}/>
-                )}
-            </header> */}
             <HeaderVoltarDesktop/>
             <main className={styles.subDiv} style={{backgroundColor: cores.bg}}>
                 <h2 style={
@@ -29,7 +21,7 @@ export default function NovoAnuncio(){
                     Criar Anúncio
                 </h2>
                 <ToastNotification/>
-                <FormAnuncio isDesktop={isDesktop}/>
+                <FormAnuncio isDesktop={isDesktop} isUpdate={false}/>
             </main>
         </div>
     </>)

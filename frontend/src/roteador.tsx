@@ -8,6 +8,7 @@ import Conversas from "./pages/Conversas/Conversas";
 import { checkAuth } from "./utils/isAuth";
 import NovoAnuncio from "./pages/NovoAnuncio/NovoAnuncio";
 import Anuncio from "./pages/Anuncio/Anuncio";
+import UpdateAnuncio from "./pages/UpdateAnuncio/UpdateAnuncio";
 
 export const roteador = createBrowserRouter([
     {
@@ -41,7 +42,6 @@ export const roteador = createBrowserRouter([
             },
             {path:"products/:id",
                 element: <Anuncio/>
-
             }
         ]
     },
@@ -49,6 +49,11 @@ export const roteador = createBrowserRouter([
         path: "/anuncio/create",
         element: <NovoAnuncio/>
 
+    },
+    {
+        path: "/anuncio/update/:id",
+        element: <UpdateAnuncio/>
+        
     }
 ]);
 
