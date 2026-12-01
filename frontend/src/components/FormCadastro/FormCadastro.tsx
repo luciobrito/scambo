@@ -60,7 +60,7 @@ export default function FormCadastro({isDesktop}: FormCadastroProps) {
             </div>
             <div className={isDesktop ? styles.divBotoes1 : styles.divBotoes2}>
                 {isDesktop && (
-                    <button onClick={() => navigate("/login")}
+                    <button type="button" onClick={() => navigate("/login")}
                     className={styles.btn}
                     style={{ fontFamily: fontes.sans, fontSize: 14, background: "transparent", color: cores.palmLeaf, border: `1.5px solid ${cores.drySage}`, cursor: "pointer" }}>
                     Já tenho conta
