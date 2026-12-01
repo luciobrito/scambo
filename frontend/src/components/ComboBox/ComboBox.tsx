@@ -35,7 +35,7 @@ export default function ComboBox({label, labelText, id, name, values}: ComboBoxP
                     
                     }}
                 >
-                    {values?.map((value) => (<CBOption value={value}/>))}
+                    {values?.map((value) => (<CBOption value={value} key={value+'123'}/>))}
                     {/* <option style={{background: "red"}} value="novo">Novo</option>
                     <option value="pouco-usado">Pouco Usado</option>
                     <option value="usado">Usado</option> */}
