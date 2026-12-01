@@ -12,12 +12,12 @@ interface ICadastroData {
     email: string,
     nome : string,
     senha : string,
-    senhaConfirmacao : string
+    confirmaSenha : string
 }
 
 export function useAuth() {
     const [loginData, setLoginData] = useState<ILoginData>({ email: "", senha: ""})
-    const [cadastroData, setCadastroData] = useState<ICadastroData>({email:"",senha:"",senhaConfirmacao:"",nome:""})
+    const [cadastroData, setCadastroData] = useState<ICadastroData>({email:"",senha:"",confirmaSenha:"",nome:""})
     const [token, setToken] = useState()
     const [error, setError] = useState<string | null>()
     const [isAuth, setIsAuth] = useState<boolean>(false)
@@ -38,10 +38,14 @@ export function useAuth() {
     const handleInput = (e: ChangeEvent<HTMLInputElement>) => {
 
         const { name, value } = e.target;
-        setLoginData((dadosMantidos) => ({ ...dadosMantidos, [name]: value }))
+        setLoginData((dadosMantidos) => ({ ...dadosMantidos, [name]: value.trim() }))
     }
     const handleLogin = async () => {
         let errorMsg
+        if(loginData.email == '' || loginData.senha == ''){
+            showErrorToast("Campos obrigatórios vazios!")
+            return
+        }
         setError(null)
         try {
             setIsLoading(true)
@@ -51,10 +55,10 @@ export function useAuth() {
         catch (error ) {
             if(axios.isAxiosError(error))
                 if(error.status == 401)
-                    errorMsg = "Email ou senha incorretos."
+                    errorMsg = "Email e/ou senha incorretos."
                 else errorMsg = "Não foi possível efetuar login."
             showErrorToast(errorMsg)
-            setError(errorMsg)
+            // setError(errorMsg)
         }
         finally{
             setIsLoading(false)
@@ -72,6 +76,19 @@ export function useAuth() {
     const handleCadastro = async(e : SubmitEvent<HTMLFormElement>) =>{
         let errorMsg
         e.preventDefault()
+        if(cadastroData.nome == '' || cadastroData.email == '' || cadastroData.senha == '' || cadastroData.confirmaSenha == ''){
+            console.log(cadastroData)
+            showErrorToast("Campos obrigatórios vazios!")
+            return
+        }
+        if(cadastroData.senha != cadastroData.confirmaSenha){
+            showErrorToast("Senhas não batem!")
+            return
+        }
+        if(cadastroData.senha.length < 6){
+            showErrorToast("Senha muito curta!")
+            return
+        }
         setError(null)
         try {
             setIsLoading(true)
@@ -85,11 +102,10 @@ export function useAuth() {
                     errorMsg = "Email ou senha incorretos."
                 else errorMsg = error.response?.data.message
                 showErrorToast(errorMsg)
-                setError(errorMsg)
+                // setError(errorMsg)
                 }
             else {
                 showErrorToast(error)
-                console.log("teset")
             }
             }
         finally{

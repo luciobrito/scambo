@@ -5,8 +5,9 @@ import styles from "./FormCadastro.module.css"
 import { useAuth } from "../../hooks/useAuth";
 import Botao from "../Botao";
 import "./FormCadastro.module.css"
-import { ToastNotification,showAllToasts } from "../Toasts/ToastNotification";
+import { ToastNotification,showAllToasts, showErrorToast } from "../Toasts/ToastNotification";
 import InputFotoPerfil from "../InputFotoPerfil/InputFotoPerfil";
+import { useState, type SubmitEvent } from "react";
 
 interface FormCadastroProps {
     isDesktop: boolean
@@ -14,11 +15,20 @@ interface FormCadastroProps {
 
 export default function FormCadastro({isDesktop}: FormCadastroProps) {
     const {handleCadastroInput, handleCadastro, isLoading, error} = useAuth()
+    const [termosAceitos, setTermosAceitos] = useState(false)
     const navigate = useNavigate();
+
+    const onSubmit = (e: SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault()
+        if(termosAceitos)
+            handleCadastro(e)
+        else
+            showErrorToast("É necessário aceitar os termos!")
+    }
 
     const form = (
         <>
-        <form  onSubmit={handleCadastro} id="formCadastro" className={styles.mainFormsStyle}>
+        <form  onSubmit={onSubmit} id="formCadastro" className={styles.mainFormsStyle}>
 
             {/* Avatar */}
             <div className={styles.divAvatar}>
@@ -50,8 +60,9 @@ export default function FormCadastro({isDesktop}: FormCadastroProps) {
                         <path d="M20 6 9 17l-5-5" />
                     </svg>} />
             </div>
+            
             <div className={styles.divDireitos}>
-                <input type="checkbox" name="" id="" />
+                <input type="checkbox" name="" id="" onChange={() => {setTermosAceitos(!termosAceitos)}}/>
                 <p style={{ fontFamily: fontes.sans, fontSize: 12, color: cores.palmLeaf, lineHeight: 1.6 }}>
                     Concordo com os{" "}
                     <span style={{ color: cores.sageGreen, fontWeight: 600 }}>Termos de Uso</span> e a{" "}
@@ -79,15 +90,15 @@ export default function FormCadastro({isDesktop}: FormCadastroProps) {
 
     return form;
 }
-/*
-function submitForm(navigate: NavigateFunction ,nome: string, email: string, password: string, confPassword: string, termos: boolean) {
-    if(validarCampos(nome, email, password, confPassword, termos)){
-        navigate("/");
-    }
-    
-}
 
-function validarCampos(nome: string, email: string, password: string, confPassword: string, termos: boolean){
+// function submitForm(navigate: NavigateFunction ,nome: string, email: string, password: string, confPassword: string, termos: boolean) {
+//     if(validarCampos(nome, email, password, confPassword, termos)){
+//         navigate("/");
+//     }
+    
+// }
+
+function inputsValidos(nome: string, email: string, password: string, confPassword: string, termos: boolean){
     const formValido = (!(isCampoEmpty(nome) || isCampoEmpty(email) || isCampoEmpty(password) || isCampoEmpty(confPassword)) && termos)
     return formValido;
 }
@@ -96,4 +107,4 @@ function isCampoEmpty(input: string){
     return (input.trim().length == 0);
 }
 
-*/
+
