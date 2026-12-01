@@ -1,5 +1,5 @@
 import axios from 'axios';
-import {  useState, type ChangeEvent, type SubmitEvent } from 'react';
+import {  useEffect, useState, type ChangeEvent, type SubmitEvent } from 'react';
 import type { Usuario } from "../types/Usuario";
 import { showErrorToast, showSuccessToast } from '../components/Toasts/ToastNotification';
 
@@ -69,18 +69,24 @@ export function useAnuncio() {
         const { name, value } = e.target;
         setAnuncioData((dadosMantidos) => ({ ...dadosMantidos, [name]: value }))
     }
-    // const defaultAnuncio:IAnuncio[] = []
-    // const App = () => {}
+    
+    const handleGetAnuncio = (id: number) => {
+        
+        useEffect(() => {
+            setAnuncioData({
+            id: id,
+            titulo: "formData.get('titulo') as string",
+            descricao: "formData.get('descricao') as string",
+            estadoConservacao: "formData.get('estadoConservacao') as string",
+            modalidade: "formData.get('modalidade') as string",
+            dataPublicacao: new Date(),
+            status: "aberto",
+            anuncianteId: 123,
+        })
+        }, []);
+        return anuncioData
+    }
 
-    // const [anuncios, setAnuncios]: [IAnuncio[], (posts: IAnuncio[]) => void] = React.useState(defaultAnuncio);
-    // const [loading, setLoading]: [boolean, (loading: boolean) => void] = React.useState<boolean>(true);
-    // const [error, setError]: [string, (error: string) => void] = React.useState("");
-
-    // React.useEffect(() => {
-    // axios
-    //     .post<IAnuncio[]>(import.meta.env.VITE_API_URL + "api/anuncio");
-    // }, []);
-
-    return {handleCriarAnuncio, handleInputCriarAnuncio, handleSelectCriarAnuncio, handleTextAreaInputCriarAnuncio, isLoading}
+    return {handleCriarAnuncio, handleInputCriarAnuncio, handleSelectCriarAnuncio, handleTextAreaInputCriarAnuncio, handleGetAnuncio, isLoading}
 }
 

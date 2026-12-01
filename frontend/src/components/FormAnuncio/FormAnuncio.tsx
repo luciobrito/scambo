@@ -12,18 +12,25 @@ import ComboBox from "../ComboBox/ComboBox";
 
 interface FormCadastroProps {
     isDesktop: boolean
+    isUpdate: boolean
 };
 
-export default function FormAnuncio({isDesktop}: FormCadastroProps) {
+export default function FormAnuncio({isDesktop, isUpdate}: FormCadastroProps) {
     const {handleCriarAnuncio, handleInputCriarAnuncio, handleSelectCriarAnuncio, handleTextAreaInputCriarAnuncio, isLoading} = useAnuncio();
-    const {usuario} = useUserData()
+    const {relatorioUsuario} = useUserData()
 
 
     const handleOnSubmit = (event: SubmitEvent<HTMLFormElement>) => {
-        if (usuario != undefined)
-            handleCriarAnuncio(event, usuario)
-        else
-            showErrorToast("ERRO")
+        event.preventDefault()
+        if(isUpdate){
+            console.log("Updating")
+        }
+        else {
+            if (relatorioUsuario != undefined)
+                handleCriarAnuncio(event, relatorioUsuario)
+            else
+                showErrorToast("ERRO")
+        } 
     }
 
     const teste = (event: SubmitEvent<HTMLFormElement>) => {
@@ -46,8 +53,6 @@ export default function FormAnuncio({isDesktop}: FormCadastroProps) {
                         background: cores.card,
                         border: `1.5px solid ${cores.drySage}`,    
                         padding: "13px 16px",
-                        maxWidth: isDesktop ? "59.7rem" : "18.5rem",
-                        minWidth: isDesktop ? "59.7rem" : "18.5rem",
                     }}
                     onChange={handleTextAreaInputCriarAnuncio}
                 ></textarea>
@@ -70,7 +75,7 @@ export default function FormAnuncio({isDesktop}: FormCadastroProps) {
             </div>
             <div>
                 <Botao 
-                carregando={false}  
+                carregando={isLoading}  
                 type="submit"  
                 className={styles.botaoSalvar}
                 style={{ 
@@ -82,7 +87,7 @@ export default function FormAnuncio({isDesktop}: FormCadastroProps) {
                     cursor: "pointer", 
                     boxShadow: `0 6px 20px rgba(245,166,91,0.45)` 
                     }}>
-                Salvar
+                {isUpdate? "Salvar" : "Criar"}
                 </Botao>
             </div>
         </form>

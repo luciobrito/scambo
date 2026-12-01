@@ -119,6 +119,7 @@ export default function Perfil() {
     // TODO(back-end): com a autenticação definida, encerrar a sessão antes de navegar
     // (ex.: POST api/auth/logout ou descartar o token) e limpar dados do usuário em memória.
     const sair = () => navigate("/login");
+    const {logout} = useAuth()
     const addDoacao = () => {navigate("/anuncio/create")}
     const isDesktop = useIsDesktop()
   const {logout} = useAuth();

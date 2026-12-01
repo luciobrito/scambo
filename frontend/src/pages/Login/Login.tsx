@@ -9,6 +9,7 @@ import { useAuth } from "../../hooks/useAuth";
 import Botao from "../../components/Botao";
 import  {ToastNotification}  from "../../components/Toasts/ToastNotification";
 import { useIsDesktop } from "../../hooks/useIsDesktop";
+import { showAllToasts } from "../../components/Toasts/ToastNotification";
 
 export default function LoginScreen() {
   const navigate = useNavigate();

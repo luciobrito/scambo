@@ -87,6 +87,10 @@ export function useAuth() {
                 showErrorToast(errorMsg)
                 setError(errorMsg)
                 }
+            else {
+                showErrorToast(error)
+                console.log("teset")
+            }
             }
         finally{
             setIsLoading(false)
