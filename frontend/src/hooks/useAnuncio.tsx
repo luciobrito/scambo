@@ -58,6 +58,12 @@ export function useAnuncio() {
         const { name, value } = e.target;
         setAnuncioData((dadosMantidos) => ({ ...dadosMantidos, [name]: value }))
     }
+    const handleTextAreaInputCriarAnuncio = (e: ChangeEvent<HTMLTextAreaElement>) => {
+        const { name, value } = e.target;
+        setAnuncioData((dadosMantidos) => ({ ...dadosMantidos, [name]: value}))
+        console.log(name)
+        console.log(value)
+    }
     const handleSelectCriarAnuncio = (e: ChangeEvent<HTMLSelectElement>) => {
         console.log("Teste")
         const { name, value } = e.target;
@@ -75,6 +81,6 @@ export function useAnuncio() {
     //     .post<IAnuncio[]>(import.meta.env.VITE_API_URL + "api/anuncio");
     // }, []);
 
-    return {handleCriarAnuncio, handleInputCriarAnuncio, handleSelectCriarAnuncio, isLoading}
+    return {handleCriarAnuncio, handleInputCriarAnuncio, handleSelectCriarAnuncio, handleTextAreaInputCriarAnuncio, isLoading}
 }
 

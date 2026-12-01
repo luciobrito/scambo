@@ -1,3 +1,19 @@
+.main_grid_desktop {
+    display: flex;
+    flex-direction: column; 
+    gap: 1rem;
+    padding-left: 4rem;
+    padding-right: 4rem;
+}
+
+.main_grid_mobile {
+    display: flex;
+    flex-direction: column; 
+    gap: 1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
 .mainFormsStyle {
     display: flex;
     flex-direction: column; 
@@ -10,7 +26,28 @@
     gap: 1rem; 
 }
 
-.customCombobox {
-    max-width: fit-content;
-    align-self: center;
+
+
+
+.areaDescricao {
+    max-height: 25rem;
+    min-height: 10rem;
+    border-radius: 1rem;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.botaoSalvar {
+    width: 7rem;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 1rem 1.3rem;
+    font-size: 13px;
+    font-weight: 600;
+    color: #6cae75;
+    background: rgba(136, 194, 42, 0.08);
+    border: 1.5px solid rgba(194, 83, 42, 0.2);
+    border-radius: 0.75rem;
 }

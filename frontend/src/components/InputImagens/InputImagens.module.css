@@ -1,0 +1,45 @@
+
+
+.container_desktop {
+    min-height: 22rem;
+    max-height: fit-content;
+    min-width: 60rem;
+    max-width: 60rem;
+    margin: 0.5rem;
+    padding: 0.5rem;
+    border: 2px solid black;
+    border-radius: 25px;
+    align-self: center;
+}
+
+.container_mobile {
+    min-height: 16.5rem;
+    max-height: fit-content;
+    margin: 0.5rem;
+    padding: 0.5rem;
+    border: 2px solid black;
+    border-radius: 25px;
+}
+
+.botao {
+  align-items: center;
+  align-self: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0.9rem 1.1rem;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 0.75rem;
+}
+
+.botaoAdicionar {
+    color: #6cae75;
+    background: rgba(136, 194, 42, 0.08);
+    border: 1.5px solid rgba(194, 83, 42, 0.2);
+}
+
+.botaoCancelar {
+    color: #c2532a;
+    background: rgba(194, 128, 42, 0.08);
+    border: 1.5px solid rgba(194, 83, 42, 0.2);
+}
