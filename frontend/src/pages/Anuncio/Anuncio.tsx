@@ -6,39 +6,16 @@ import { cores, fontes, variaveisPaleta} from "../../pallete";
 import { useIsDesktop } from "../../hooks/useIsDesktop";
 import { ScamboLogo } from "../../components/LogoScambo";
 import { useNavigate } from "react-router";
+import HeaderVoltarDesktop from "../../components/HeaderVoltarBottomBar/HeaderVoltarBottomBar";
 
 export default function Anuncio(id: number) {
     const {handleGetAnuncio} = useAnuncio();
     const anuncio = (handleGetAnuncio(1));
     const isDesktop = useIsDesktop()
     const imagensUrls = ["/src/assets/icon_avatar_generico.jpg", "/src/assets/hero.png","/src/assets/icon_avatar_generico.jpg", "/src/assets/hero.png","/src/assets/icon_avatar_generico.jpg", "/src/assets/hero.png"];
-    const navigate = useNavigate();
 
 
-    const voltar = () => {
-        navigate(-1)
-    }
-
-    const botaoVoltar = (
-        <button 
-            className={`${style.botao} ${style.botaoVoltar} `} 
-            style={variaveisPaleta} 
-            onClick={voltar}>
-                <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke={cores.dark}
-                strokeWidth="2"
-                strokeLinecap="round"
-                aria-hidden="true"
-                >       
-                    <path d="M18 6 6 18M6 6l12 12" />
-                </svg>
-            </button>
-    )
-
+    
     const abrirChat = () => {
         
     }
@@ -75,12 +52,7 @@ export default function Anuncio(id: number) {
 
     const pagina = (
         <div className={style.pagina}>
-        <header className={style.headerStyle} style={variaveisPaleta}>
-            {botaoVoltar}
-            <div className={style.logoScambo}>
-                <ScamboLogo size={isDesktop ? 36 : 26} />
-            </div>
-        </header>
+        <HeaderVoltarDesktop/>
         <main className={`${style.mainStyle} ${isDesktop? style.mainDesktop : style.mainMobile}`}>
                 <div 
                 className={`${style.containerImagens}  ${isDesktop ? style.containerImagens_desktop : style.containerImagens_mobile}`}

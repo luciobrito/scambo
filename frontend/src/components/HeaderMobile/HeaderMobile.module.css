@@ -4,3 +4,9 @@
   align-items: center;
   gap: 1rem;
 }
+
+.headerBottomBar {
+    background-color: var(--card);
+    padding: 1.2rem;
+    border-bottom: 1px solid var(--dry-sage) ;
+}

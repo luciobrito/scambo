@@ -1,21 +1,26 @@
 
 
 .container_desktop {
+    width: 100%;
     min-height: 22rem;
     max-height: fit-content;
-    min-width: 60rem;
-    max-width: 60rem;
-    margin: 0.5rem;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
     padding: 0.5rem;
     border: 2px solid black;
     border-radius: 25px;
     align-self: center;
+    box-sizing: border-box;
 }
 
 .container_mobile {
+    width: 100%;
     min-height: 16.5rem;
     max-height: fit-content;
-    margin: 0.5rem;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
     padding: 0.5rem;
     border: 2px solid black;
     border-radius: 25px;

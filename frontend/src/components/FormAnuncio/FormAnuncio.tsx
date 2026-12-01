@@ -16,12 +16,13 @@ interface FormCadastroProps {
 
 export default function FormAnuncio({isDesktop}: FormCadastroProps) {
     const {handleCriarAnuncio, handleInputCriarAnuncio, handleSelectCriarAnuncio, handleTextAreaInputCriarAnuncio, isLoading} = useAnuncio();
-    const {usuario} = useUserData()
+    const {relatorioUsuario} = useUserData()
 
 
     const handleOnSubmit = (event: SubmitEvent<HTMLFormElement>) => {
-        if (usuario != undefined)
-            handleCriarAnuncio(event, usuario)
+        event.preventDefault()
+        if (relatorioUsuario != undefined)
+            handleCriarAnuncio(event, relatorioUsuario)
         else
             showErrorToast("ERRO")
     }
@@ -46,8 +47,6 @@ export default function FormAnuncio({isDesktop}: FormCadastroProps) {
                         background: cores.card,
                         border: `1.5px solid ${cores.drySage}`,    
                         padding: "13px 16px",
-                        maxWidth: isDesktop ? "59.7rem" : "18.5rem",
-                        minWidth: isDesktop ? "59.7rem" : "18.5rem",
                     }}
                     onChange={handleTextAreaInputCriarAnuncio}
                 ></textarea>
@@ -70,7 +69,7 @@ export default function FormAnuncio({isDesktop}: FormCadastroProps) {
             </div>
             <div>
                 <Botao 
-                carregando={false}  
+                carregando={isLoading}  
                 type="submit"  
                 className={styles.botaoSalvar}
                 style={{ 
