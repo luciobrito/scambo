@@ -1,5 +1,5 @@
 import axios from 'axios';
-import React, { useEffect, useState, type ChangeEvent, type SubmitEvent, type SubmitEventHandler } from 'react';
+import {  useState, type ChangeEvent, type SubmitEvent } from 'react';
 import type { Usuario } from "../types/Usuario";
 import { showErrorToast, showSuccessToast } from '../components/Toasts/ToastNotification';
 

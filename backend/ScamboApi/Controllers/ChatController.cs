@@ -36,18 +36,25 @@ public class ChatController : ControllerBase
     public async Task<IActionResult> NovoChat([FromBody] NovoChatDTO novoChat)
     {
         Chat chat = new Chat();
-        
         Anuncio anuncio = await _db.Anuncios.Include(a => a.Anunciante).FirstOrDefaultAsync(a => a.Id == novoChat.idAnuncio);
         chat.Anuncio = anuncio!;
         Usuario usuarioLogado = await _db.Usuarios.FindAsync(int.Parse (User.Claims.FirstOrDefault(x => x.Type ==ClaimTypes.NameIdentifier)?.Value ?? "0"));
         if(anuncio!.Anunciante.Equals(usuarioLogado!)) 
-            return BadRequest("Não pode iniciar um chat no seu próprio anuncio.");
-        
+            return BadRequest(new ResponseError("Não pode iniciar um chat no seu próprio anuncio."));
         chat.Remetente = usuarioLogado!;
+        if(buscarChatIgual(chat)) return BadRequest(new ResponseError("Chat já existe"));
         _db.Chats.Add(chat);
         _db.SaveChanges();
         return Created("", chat);
 
+    }
+    private bool buscarChatIgual(Chat chat)
+    {
+        int chats = _db.Chats.Where(c => chat.Anuncio.Id == c.Anuncio.Id 
+            && chat.Remetente.Id == c.Remetente.Id 
+            && chat.Anuncio.Anunciante.Id == c.Anuncio.Anunciante.Id).Count();
+        if(chats == 1) return true;
+        else return false;
     }
     [Authorize]
     [HttpGet("mychats")]

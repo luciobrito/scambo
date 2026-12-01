@@ -36,7 +36,7 @@ function CartaoUsuario({ perfil }: { perfil: DadosPerfil }) {
         { rotulo: "Scambos Abertos", valor: String(userData.relatorioUsuario?.anunciosAtivos.length) },
         { rotulo: "Scambos", valor: String(userData.relatorioUsuario?.quantidadeAnuncios) },
         { rotulo: "Avaliação", valor: `${estatisticas.avaliacao.toFixed(1)} ★`, },
-        
+
     ];
     return (
         <section className={`${styles.cartaoUsuario} ${styles.areaCartao}`}>
@@ -119,7 +119,6 @@ export default function Perfil() {
     // TODO(back-end): com a autenticação definida, encerrar a sessão antes de navegar
     // (ex.: POST api/auth/logout ou descartar o token) e limpar dados do usuário em memória.
     const sair = () => navigate("/login");
-    const {logout} = useAuth()
     const addDoacao = () => {navigate("/anuncio/create")}
     const isDesktop = useIsDesktop()
 
@@ -231,7 +230,7 @@ export default function Perfil() {
                                         ))}
                                     </div>}
                             </section>
-                            {/* 
+                            {/*
                             <section className={`${styles.secao} ${styles.areaConquistas}`}>
                                 <h3 className={styles.secaoTitulo}>Conquistas</h3>
                                 <div className={styles.conquistas}>

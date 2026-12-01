@@ -1,46 +1,44 @@
 import { useState } from "react";
-import { tempoDesde, type Produto } from "../../services/anuncios";
-import { IconeImagem, IconeLocal } from "./IconesProdutos";
+import { tempoDesde } from "../../services/anuncios";
+import { IconeImagem  } from "./IconesProdutos";
 import styles from "./Produtos.module.css";
+import type { Anuncio } from "../../types/Anuncio";
 
 interface ProdutoCardProps {
-    produto: Produto,
     escolhido: boolean,
-    onAlternar: () => void
+    onAlternar: () => void,
+    anuncio : Anuncio
 }
 
-export default function ProdutoCard({ produto, escolhido, onAlternar }: ProdutoCardProps) {
+export default function ProdutoCard({ escolhido, onAlternar, anuncio }: ProdutoCardProps) {
     const [imagemFalhou, setImagemFalhou] = useState(false);
-    const tempo = produto.dataPublicacao ? tempoDesde(produto.dataPublicacao) : undefined;
+    const tempo = anuncio.dataPublicacao ? tempoDesde(new Date(anuncio.dataPublicacao)) : undefined;
 
     return (
         <article className={`${styles.card} ${escolhido ? styles.cardEscolhido : ""}`}>
             <div className={styles.cardMidia}>
-                {produto.imagemUrl && !imagemFalhou
-                    ? <img src={produto.imagemUrl} alt={produto.titulo} loading="lazy" onError={() => setImagemFalhou(true)} />
+                {anuncio.imagemUrl && !imagemFalhou
+                    ? <img src={anuncio.imagemUrl} alt={anuncio.titulo} loading="lazy" onError={() => setImagemFalhou(true)} />
                     : <div className={styles.semImagem}><IconeImagem /></div>}
                 <div className={styles.cardGradiente} />
-                <span className={styles.cardTag}>{produto.categoria}</span>
+                <span className={styles.cardTag}>{anuncio.modalidade}</span>
                 {tempo && <span className={styles.cardTempoImagem}>{tempo}</span>}
             </div>
 
             <div className={styles.cardCorpo}>
                 <div>
                     <div className={styles.cardTituloLinha}>
-                        <h2 className={styles.cardTitulo}>{produto.titulo}</h2>
+                        <h2 className={styles.cardTitulo}>{anuncio.titulo}</h2>
                         {tempo && <span className={styles.cardTempo}>{tempo}</span>}
                     </div>
-                    {produto.localizacao && (
-                        <div className={styles.cardLocal}><IconeLocal /><span>{produto.localizacao}</span></div>
-                    )}
-                    {produto.descricao && <p className={styles.cardDescricao}>{produto.descricao}</p>}
+                    {anuncio.descricao && <p className={styles.cardDescricao}>{anuncio.descricao}</p>}
                 </div>
 
                 <div className={styles.cardRodape}>
-                    {produto.doador
+                    {anuncio.anunciante
                         ? <div className={styles.doador}>
-                            <div className={styles.avatar} aria-hidden="true">{produto.doador[0].toUpperCase()}</div>
-                            <span>{produto.doador}</span>
+                            <div className={styles.avatar} aria-hidden="true">{anuncio.anunciante.nome[0].toUpperCase()}</div>
+                            <span>{anuncio.anunciante.nome}</span>
                         </div>
                         : <span />}
                     <button type="button" onClick={onAlternar} aria-pressed={escolhido}

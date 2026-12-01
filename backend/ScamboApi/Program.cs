@@ -7,7 +7,7 @@ using ScamboApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? "";
-var storageConnectionString = "";
+var storageConnectionString = builder.Configuration.GetConnectionString("StorageConnection");
 // Add services to the container.
 builder.Services.AddCorsPolicy();
 builder.Services.AddControllers();
