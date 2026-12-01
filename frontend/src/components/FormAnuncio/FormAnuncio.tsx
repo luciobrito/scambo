@@ -19,7 +19,6 @@ export default function FormAnuncio({isDesktop, isUpdate}: FormCadastroProps) {
     const {handleCriarAnuncio, handleInputCriarAnuncio, handleSelectCriarAnuncio, handleTextAreaInputCriarAnuncio, isLoading} = useAnuncio();
     const {relatorioUsuario} = useUserData()
 
-
     const handleOnSubmit = (event: SubmitEvent<HTMLFormElement>) => {
         event.preventDefault()
         if(isUpdate){
@@ -33,16 +32,12 @@ export default function FormAnuncio({isDesktop, isUpdate}: FormCadastroProps) {
         } 
     }
 
-    const teste = (event: SubmitEvent<HTMLFormElement>) => {
-        event.preventDefault()
-        console.log("foi")
-    } 
+    
     const form = (
         <>
         <form id="formAnuncio" onSubmit={handleOnSubmit} className={isDesktop ? styles.main_grid_desktop : styles.main_grid_mobile}  >
             <div className={styles.divInputs} >
                 <InputField label={"Titulo"} name="titulo" onChange={handleInputCriarAnuncio}/>
-                {/* <InputField label={"Descricao"} name="descricao" onChange={handleInputCriarAnuncio}/> */}
                 <label style={{ fontFamily: fontes.sans, fontSize: 11, fontWeight: 700, color: cores.palmLeaf, letterSpacing: "0.06em", textTransform: "uppercase" }}>Descricao</label>
                 <textarea name="descricao" id="descricao"
                     className={styles.areaDescricao}

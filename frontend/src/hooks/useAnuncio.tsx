@@ -21,11 +21,15 @@ export function useAnuncio() {
     const handleCriarAnuncio = async (e : SubmitEvent<HTMLFormElement>, usuario: Usuario) => {
         e.preventDefault()
         const formData = new FormData(e.currentTarget);
+        if(anuncioData?.titulo == '' || anuncioData?.descricao == '' || anuncioData?.estadoConservacao == '' || anuncioData?.modalidade == ''){
+            showErrorToast("Campos obrigatórios vazios!")
+            return
+        }
         setAnuncioData({
-            titulo: formData.get('titulo') as string,
-            descricao: formData.get('descricao') as string,
-            estadoConservacao: formData.get('estadoConservacao') as string,
-            modalidade: formData.get('modalidade') as string,
+            // titulo: anuncioData.titulo,
+            // descricao: anuncioData.descricao,
+            // estadoConservacao: anuncioData.estadoConservacao,
+            // modalidade: anuncioData.modalidade,
             dataPublicacao: new Date(),
             status: "aberto",
             anuncianteId: usuario.id,
