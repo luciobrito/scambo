@@ -41,6 +41,7 @@ export default function InputFotoPerfil ({}: InputFotoPerfilProps) {
         <input id="imageInput" ref={inputRef}  type="file" accept="image" style={{display: "none"}} onChange={onChangeInputImg}/>
         <IconAvatar/>
           <button
+            type="button"
             onClick={() => inputRef.current?.click()}
             className={styles.btnAddFotoAvatar}
             style={{ background: cores.sandyBrown }}>
@@ -48,8 +49,9 @@ export default function InputFotoPerfil ({}: InputFotoPerfilProps) {
               <path d="M12 5v14M5 12h14" />
             </svg>
             
-          </button>
-          {imgUploaded && <button
+          </button >
+          {imgUploaded && <button 
+            type="button"
             onClick={handleClear}
             className={styles.btnRemoveFotoAvatar}>
             x

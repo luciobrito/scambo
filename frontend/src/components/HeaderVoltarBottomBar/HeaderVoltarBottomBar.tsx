@@ -3,6 +3,9 @@ import { cores, variaveisPaleta } from "../../pallete"
 import style from "./HeaderVoltarBottomBar.module.css"
 import { ScamboLogo } from "../LogoScambo"
 import { useIsDesktop } from "../../hooks/useIsDesktop"
+import { useState, type SetStateAction } from "react"
+import Modal from "../Modal/Modal"
+import PopupConfirmarSaida from "../Modal/PopupConfirmarSaida"
 
 interface HeaderVoltarProps {
 }
@@ -10,7 +13,11 @@ interface HeaderVoltarProps {
 export default function HeaderVoltarDesktop({}: HeaderVoltarProps){
     const isDesktop = useIsDesktop()
     const navigation = useNavigate()
-    const voltar = () => { navigation(-1) }    
+    const [open, setOpen] = useState<boolean>(false)
+
+    const voltar = () => { 
+        setOpen(true)
+    }    
 
     const botaoVoltar = (
         <button 
@@ -39,6 +46,7 @@ export default function HeaderVoltarDesktop({}: HeaderVoltarProps){
                 <ScamboLogo size={isDesktop ? 52 : 36} />
             </div>
         </header>
+        <PopupConfirmarSaida open={open} setOpen={setOpen}/>
         </>
     )
     return headerBb

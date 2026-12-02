@@ -35,6 +35,11 @@
   font-size: 13px;
   font-weight: 600;
   border-radius: 0.75rem;
+    transition: 0.1s;
+}
+.botao:hover{
+    cursor: pointer;
+    filter: brightness(85%);
 }
 
 .botaoAdicionar {

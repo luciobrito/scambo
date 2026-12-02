@@ -71,7 +71,7 @@ export default function FormAnuncio({isDesktop, isUpdate}: FormCadastroProps) {
                     color: "#fff",  
                     border: "none", 
                     cursor: "pointer", 
-                    boxShadow: `0 6px 20px rgba(245,166,91,0.45)` 
+                    boxShadow: `0 6px 20px rgba(245,166,91,0.45)`, 
                     }}>
                 {isUpdate? "Salvar" : "Criar"}
                 </Botao>
