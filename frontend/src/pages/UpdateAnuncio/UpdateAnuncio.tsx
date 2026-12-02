@@ -4,7 +4,7 @@ import { ToastNotification } from "../../components/Toasts/ToastNotification"
 import { useIsDesktop } from "../../hooks/useIsDesktop"
 import { cores, fontes } from "../../pallete"
 import styles from "./UpdateAnuncio.module.css"
-export default function UpdateAnuncio(id: number) {
+export default function UpdateAnuncio() {
         const isDesktop = useIsDesktop()
     const form = (
     <>

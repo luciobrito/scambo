@@ -39,6 +39,7 @@ public class AnuncioController(ScamboContext db, IServicoArmazenamento servicoAr
         anuncio.Anunciante = user;
         string nomeArquivo = _servicoArmazenamento.EnviarArquivo(novoAnuncio.Imagem);
         anuncio.UrlImagem = nomeArquivo;
+        anuncio.Status = "Disponível";
         _db.Anuncios.Add(anuncio);
         _db.SaveChanges();
         return Created("", novoAnuncio);

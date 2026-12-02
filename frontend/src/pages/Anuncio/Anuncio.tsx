@@ -8,7 +8,7 @@ import { ScamboLogo } from "../../components/LogoScambo";
 import { useNavigate } from "react-router";
 import HeaderVoltarDesktop from "../../components/HeaderVoltarBottomBar/HeaderVoltarBottomBar";
 
-export default function Anuncio(id: number) {
+export default function Anuncio() {
     const {handleGetAnuncio} = useAnuncio();
     const anuncio = (handleGetAnuncio(1));
     const isDesktop = useIsDesktop()
@@ -35,7 +35,7 @@ export default function Anuncio(id: number) {
             <div className={`${style.containerInfo} ${style.containerInfo_header} `} style={variaveisPaleta}>
                 <h3 className={`${style.lblTitulo} ${style.lblTextos}`} style={variaveisPaleta}>{anuncio?.titulo}</h3>
                 <p className={style.lblTextos} style={variaveisPaleta}>{anuncio?.modalidade}</p>
-                <p className={style.lblTextos} style={variaveisPaleta} >Publicado em: {anuncio?.dataPublicacao.toLocaleDateString()}</p>
+                <p className={style.lblTextos} style={variaveisPaleta} >Publicado em: {anuncio?.dataPublicacao?.toLocaleDateString()}</p>
             </div>
         </>
     )

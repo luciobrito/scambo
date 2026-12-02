@@ -54,7 +54,7 @@ export default function DetalheConversa({ chat, mensagensConversa, onVoltar, env
     //const hub = useHubMensangens();
     const mensagens = estado.status === 'sucesso' ? juntarMensagens(estado.dados, novas) : [];
     const banner =  BANNER_SCAMBO["Em andamento"];
-
+    const urlImagemAnuncio = `${import.meta.env.VITE_API_URL}api/imagens/${chat.anuncio.urlImagem}` 
     useEffect(() => assinarMensagens(chat.id, m => setNovas(lista => [...lista, m])), [chat.id]);
     var chatClass = new ChatClass(chat);
     // Mantém a conversa rolada até a mensagem mais recente.
@@ -83,7 +83,7 @@ export default function DetalheConversa({ chat, mensagensConversa, onVoltar, env
 
             <div className={styles.bannerScambo}>
                 <div className={styles.bannerImagem}>
-                    {/*chat.anuncio.imagemUrl && <img src={conversa.anuncio.imagemUrl} alt="" />*/}
+                    {chat.anuncio.urlImagem && <img src={urlImagemAnuncio} alt="" />}
                 </div>
                 <div className={styles.bannerTexto}>
                     <p className={styles.bannerRotulo}>{banner ? banner.rotulo : "Conversa sobre"}</p>

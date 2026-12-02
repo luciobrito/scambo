@@ -25,7 +25,6 @@ namespace ScamboApi.Models
             EstadoConservacao = novoAnuncioDTO.EstadoConservacao;
             Modalidade = novoAnuncioDTO.Modalidade;
             DataPublicacao = DateTime.Now;
-            Status = novoAnuncioDTO.Status;
         }
     }
 }

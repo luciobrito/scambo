@@ -1,16 +1,18 @@
 import styles from "./ComboBox.module.css"
 import { cores, fontes } from "../../pallete"
 import CBOption from "./CBOption"
+import type { ChangeEvent } from "react"
 
 interface ComboBoxProps {
     label: string,
     labelText: string,
     id: string,
     name: string,
-    values: string[]
+    values: string[],
+    onChange : (e : ChangeEvent<HTMLSelectElement>) => void
 }
 
-export default function ComboBox({label, labelText, id, name, values}: ComboBoxProps){
+export default function ComboBox({label, labelText, id, name, values, onChange}: ComboBoxProps){
     const comboBox = (
         <div className={styles.container}>  
             <label 
@@ -34,11 +36,13 @@ export default function ComboBox({label, labelText, id, name, values}: ComboBoxP
                     border: `1px solid ${cores.drySage}`,
                     
                     }}
+                    onChange={onChange}
                 >
                     {values?.map((value) => (<CBOption value={value} key={value+'123'}/>))}
                     {/* <option style={{background: "red"}} value="novo">Novo</option>
                     <option value="pouco-usado">Pouco Usado</option>
                     <option value="usado">Usado</option> */}
+                    
             </select>
         </div>
     )

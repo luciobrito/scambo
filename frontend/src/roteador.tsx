@@ -41,7 +41,7 @@ export const roteador = createBrowserRouter([
                 element: <Conversas/>
             },
             {path:"products/:id",
-                element: <Anuncio/>
+                element: <Anuncio />
             }
         ]
     },
