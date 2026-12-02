@@ -14,7 +14,10 @@
 .customCombobox:hover{
     background-color: #8b9474;
     color: #8b9474;
+    cursor: pointer;
+    filter: brightness(85%);
 }
+
 
 .customOption {
     color: #000000;
