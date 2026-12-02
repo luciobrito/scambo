@@ -1,7 +1,5 @@
 
-import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
-import style from "./ToastNotification.module.css";
-import { Bounce, ToastContainer, toast, type ToastContentProps } from "react-toastify";
+import { ToastContainer, toast } from "react-toastify";
 
 
 export function showAllToasts() {

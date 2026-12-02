@@ -1,14 +1,11 @@
 import { useNavigate } from "react-router";
-import { cores, fontes } from "../../lib/pallete";
-import { ScamboLogo } from "../../components/LogoScambo";
-import { useIsDesktop } from "../../hooks/useIsDesktop";
-import styles from "./Cadastro.module.css";
 import FormCadastro from "../../components/FormCadastro/FormCadastro";
-import { ToastNotification } from "../../components/Toasts/ToastNotification";
-import InputFotoPerfil from "../../components/InputFotoPerfil/InputFotoPerfil";
-import icon_template from "../../assets/icon_avatar_generico.jpg"
-import BotaoVoltarMobile from "../../components/BotaoVoltarMobile/BotaoVoltarMobile";
 import HeaderMobile from "../../components/HeaderMobile/HeaderMobile";
+import { ScamboLogo } from "../../components/LogoScambo";
+import { ToastNotification } from "../../components/Toasts/ToastNotification";
+import { useIsDesktop } from "../../hooks/useIsDesktop";
+import { cores, fontes } from "../../lib/pallete";
+import styles from "./Cadastro.module.css";
 
 export default function Cadastro(){
   const navigate = useNavigate();

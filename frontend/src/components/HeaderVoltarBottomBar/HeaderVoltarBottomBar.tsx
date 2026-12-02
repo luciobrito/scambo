@@ -1,18 +1,16 @@
-import { useNavigate } from "react-router"
-import { cores, variaveisPaleta } from "../../pallete"
-import style from "./HeaderVoltarBottomBar.module.css"
-import { ScamboLogo } from "../LogoScambo"
+import { useState } from "react"
 import { useIsDesktop } from "../../hooks/useIsDesktop"
-import { useState, type SetStateAction } from "react"
-import Modal from "../Modal/Modal"
+import { cores, variaveisPaleta } from "../../pallete"
+import { ScamboLogo } from "../LogoScambo"
 import PopupConfirmarSaida from "../Modal/PopupConfirmarSaida"
+import style from "./HeaderVoltarBottomBar.module.css"
 
 interface HeaderVoltarProps {
 }
 
 export default function HeaderVoltarDesktop({}: HeaderVoltarProps){
     const isDesktop = useIsDesktop()
-    const navigation = useNavigate()
+
     const [open, setOpen] = useState<boolean>(false)
 
     const voltar = () => { 

@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router";
-import { cores, fontes } from "../../lib/pallete";
+import { cores } from "../../lib/pallete";
 import styles from "./BtnVoltarMobile.module.css"
 
 export default function BotaoVoltarMobile () {

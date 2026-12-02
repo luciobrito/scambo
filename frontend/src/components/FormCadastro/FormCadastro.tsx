@@ -1,13 +1,13 @@
-import { InputField } from "../InputField";
-import { useNavigate } from "react-router";
-import { fontes, cores } from "../../lib/pallete";
-import styles from "./FormCadastro.module.css"
-import { useAuth } from "../../hooks/useAuth";
-import Botao from "../Botao";
-import "./FormCadastro.module.css"
-import { ToastNotification,showAllToasts, showErrorToast } from "../Toasts/ToastNotification";
-import InputFotoPerfil from "../InputFotoPerfil/InputFotoPerfil";
 import { useState, type SubmitEvent } from "react";
+import { useNavigate } from "react-router";
+import { useAuth } from "../../hooks/useAuth";
+import { cores, fontes } from "../../lib/pallete";
+import Botao from "../Botao";
+import { InputField } from "../InputField";
+import InputFotoPerfil from "../InputFotoPerfil/InputFotoPerfil";
+import { showErrorToast } from "../Toasts/ToastNotification";
+import "./FormCadastro.module.css";
+import styles from "./FormCadastro.module.css";
 
 interface FormCadastroProps {
     isDesktop: boolean
@@ -98,13 +98,5 @@ export default function FormCadastro({isDesktop}: FormCadastroProps) {
     
 // }
 
-function inputsValidos(nome: string, email: string, password: string, confPassword: string, termos: boolean){
-    const formValido = (!(isCampoEmpty(nome) || isCampoEmpty(email) || isCampoEmpty(password) || isCampoEmpty(confPassword)) && termos)
-    return formValido;
-}
-
-function isCampoEmpty(input: string){
-    return (input.trim().length == 0);
-}
 
 

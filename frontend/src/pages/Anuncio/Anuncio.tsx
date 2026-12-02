@@ -1,12 +1,10 @@
 
-import { useAnuncio } from "../../hooks/useAnuncio"
 import FotosAnuncio from "../../components/FotosAnuncio/FotosAnuncio";
-import style from "./Anuncio.module.css";
-import { cores, fontes, variaveisPaleta} from "../../pallete";
-import { useIsDesktop } from "../../hooks/useIsDesktop";
-import { ScamboLogo } from "../../components/LogoScambo";
-import { useNavigate } from "react-router";
 import HeaderVoltarDesktop from "../../components/HeaderVoltarBottomBar/HeaderVoltarBottomBar";
+import { useAnuncio } from "../../hooks/useAnuncio";
+import { useIsDesktop } from "../../hooks/useIsDesktop";
+import { variaveisPaleta } from "../../pallete";
+import style from "./Anuncio.module.css";
 
 export default function Anuncio() {
     const {handleGetAnuncio} = useAnuncio();

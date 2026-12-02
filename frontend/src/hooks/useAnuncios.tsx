@@ -96,6 +96,7 @@ export function useAnuncios(){
         setNovoAnuncio((dadosMantidos) => ({ ...dadosMantidos, [name]: value }))
     }
     const limparEstadoRequisicao = () => {setEstadoRequisicao(null)}
-    return {anuncios, estado,recarregar, criarNovoChat, estadoRequisicao, limparEstadoRequisicao, handleAnuncioForm, handleFormInput, handleSelect, handleTextArea}
+    const isCarregando : boolean = estadoRequisicao?.status == "carregando";
+    return {anuncios, estado,recarregar, criarNovoChat, estadoRequisicao, limparEstadoRequisicao, handleAnuncioForm, handleFormInput, handleSelect, handleTextArea, isCarregando}
 
 }

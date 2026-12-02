@@ -1,11 +1,8 @@
-import BotaoVoltarMobile from "../../components/BotaoVoltarMobile/BotaoVoltarMobile";
 import FormAnuncio from "../../components/FormAnuncio/FormAnuncio";
-import HeaderMobile from "../../components/HeaderMobile/HeaderMobile";
 import HeaderVoltarDesktop from "../../components/HeaderVoltarBottomBar/HeaderVoltarBottomBar";
-import { ScamboLogo } from "../../components/LogoScambo";
 import { ToastNotification } from "../../components/Toasts/ToastNotification";
 import { useIsDesktop } from "../../hooks/useIsDesktop";
-import { fontes, cores, variaveisPaleta } from "../../lib/pallete";
+import { cores, fontes } from "../../lib/pallete";
 import styles from "./NovoAnuncio.module.css";
 
 export default function NovoAnuncio(){

@@ -20,7 +20,6 @@ export function useAnuncio() {
 
     const handleCriarAnuncio = async (e : SubmitEvent<HTMLFormElement>, usuario: Usuario) => {
         e.preventDefault()
-        const formData = new FormData(e.currentTarget);
         if(anuncioData?.titulo == '' || anuncioData?.descricao == '' || anuncioData?.estadoConservacao == '' || anuncioData?.modalidade == ''){
             showErrorToast("Campos obrigatórios vazios!")
             return

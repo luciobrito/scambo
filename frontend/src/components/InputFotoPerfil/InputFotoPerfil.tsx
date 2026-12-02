@@ -1,8 +1,7 @@
-import IconAvatar, { resetIcon } from "../IconAvatar/IconAvatar"
-import { cores } from "../../lib/pallete";
-import styles from "./InputFotoPerfil.module.css"
 import { useRef, useState, type ChangeEvent } from "react";
-import iconNull from "../../assets/icon_avatar_generico.jpg"
+import { cores } from "../../lib/pallete";
+import IconAvatar, { resetIcon } from "../IconAvatar/IconAvatar";
+import styles from "./InputFotoPerfil.module.css";
 
 interface InputFotoPerfilProps {
 
@@ -10,7 +9,6 @@ interface InputFotoPerfilProps {
 
 
 export default function InputFotoPerfil ({}: InputFotoPerfilProps) {
-  const input = document.getElementById('imageInput') as HTMLInputElement;
   const preview = document.getElementById('preview') as HTMLImageElement;
   const inputRef = useRef<HTMLInputElement>(null);
   const [imgUploaded, setImgUploaded] = useState<boolean>(false);

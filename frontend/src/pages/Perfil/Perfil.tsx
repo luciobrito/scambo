@@ -1,14 +1,13 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { useNavigate } from "react-router";
+import { useAuth } from "../../hooks/useAuth";
 import useCarregarDados from "../../hooks/useCarregarDados";
-import { ErroApi } from "../../services/api";
-import { atualizarBio, mesAno, obterPerfil, type Perfil as DadosPerfil } from "../../services/usuario";
+import { useIsDesktop } from "../../hooks/useIsDesktop";
+import { useUserData } from "../../hooks/useUserData";
 import { variaveisPaleta } from "../../pallete";
+import { mesAno, obterPerfil, type Perfil as DadosPerfil } from "../../services/usuario";
 import { IconeEngrenagem, IconeMais, IconeSair, IconeSeta } from "./IconesPerfil";
 import styles from "./Perfil.module.css";
-import { useUserData } from "../../hooks/useUserData";
-import { useAuth } from "../../hooks/useAuth";
-import { useIsDesktop } from "../../hooks/useIsDesktop";
 
 /*
  * Tela /app/profile: dados, histórico e configurações do usuário logado.
@@ -65,52 +64,6 @@ function CartaoUsuario({ perfil }: { perfil: DadosPerfil }) {
     );
 }
 
-function SobreMim({ bioInicial }: { bioInicial: string }) {
-    const [bio, setBio] = useState(bioInicial);
-    const [editando, setEditando] = useState(false);
-    const [rascunho, setRascunho] = useState(bioInicial);
-    const [salvando, setSalvando] = useState(false);
-    const [erro, setErro] = useState<string | null>(null);
-  
-    async function salvar() {
-        setSalvando(true);
-        setErro(null);
-        try {
-            await atualizarBio(rascunho.trim());
-            setBio(rascunho.trim());
-            setEditando(false);
-        } catch (e) {
-            setErro(e instanceof ErroApi ? e.message : "Não foi possível salvar. Tente novamente.");
-        } finally {
-            setSalvando(false);
-        }
-    }
-
-    return (
-        <section className={`${styles.secao} ${styles.areaBio}`}>
-            <div className={styles.secaoTopo}>
-                <h3 className={styles.secaoTitulo}>Sobre mim</h3>
-                {!editando && (
-                    <button type="button" className={styles.botaoTexto} onClick={() => { setRascunho(bio); setEditando(true); }}>Editar</button>
-                )}
-            </div>
-            {editando
-                ? <>
-                    <textarea className={styles.bioCampo} value={rascunho} maxLength={300} rows={4}
-                        aria-label="Sobre mim" onChange={e => setRascunho(e.target.value)} />
-                    {erro && <p className={styles.erroTexto} role="alert">{erro}</p>}
-                    <div className={styles.bioAcoes}>
-                        <button type="button" className={styles.botaoSecundario} onClick={() => setEditando(false)} disabled={salvando}>Cancelar</button>
-                        <button type="button" className={styles.botaoPrimario} onClick={salvar} disabled={salvando}>
-                            {salvando ? "Salvando..." : "Salvar"}
-                        </button>
-                    </div>
-                </>
-                : <p className={styles.bio}>{bio || "Conte um pouco sobre você."}</p>}
-        </section>
-    );
-}
-
 export default function Perfil() {
     const navigate = useNavigate();
     const { estado, recarregar } = useCarregarDados(obterPerfil);
@@ -118,7 +71,7 @@ export default function Perfil() {
 
     // TODO(back-end): com a autenticação definida, encerrar a sessão antes de navegar
     // (ex.: POST api/auth/logout ou descartar o token) e limpar dados do usuário em memória.
-    const sair = () => navigate("/login");
+
     const {logout} = useAuth()
     const addDoacao = () => {navigate("/anuncio/create")}
     const isDesktop = useIsDesktop()

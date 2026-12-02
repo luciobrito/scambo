@@ -2,7 +2,7 @@ import axios from "axios"
 import { useEffect, useState, type ChangeEvent, type SubmitEvent } from "react"
 import { checkAuth } from "../utils/isAuth"
 import { useNavigate } from "react-router"
-import { showAllToasts, showErrorToast } from "../components/Toasts/ToastNotification"
+import { showErrorToast } from "../components/Toasts/ToastNotification"
 
 interface ILoginData {
     email: string,
