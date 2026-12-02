@@ -81,6 +81,10 @@
   border: 1.5px solid var(--dry-sage);
   border-radius: 1rem;
 }
+.botaoIcone:hover{
+    cursor: pointer;
+    filter: brightness(85%);
+}
 
 .botaoSair {
   display: flex;
