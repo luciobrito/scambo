@@ -117,3 +117,12 @@
     border-radius: 4px;
     grid-column: span 2;
 }
+
+.divAvatar {
+    display: flex;
+    justify-content: center;
+}
+
+.subdivAvatar {
+    position: relative;
+}

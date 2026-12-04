@@ -1,0 +1,63 @@
+.divPrincipalModal {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        padding: 1rem;
+        background: rgba(0, 0, 0, 0.35);
+}
+
+.divModalBackground {
+
+        width: min(100%, 28rem);
+        padding: 1.5rem;
+        border-radius: 1rem;
+        border: 1px solid var(--dry-sage);
+        background: var(--card);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.divPopupSaida {
+        display: flex;
+        flex-direction: column;
+        align-self: center;
+        align-items: center;
+        align-content: center;
+}
+
+.textoPopupSaida {
+        font-family: var(--sans);
+        font-weight: 500;
+        color: var(--dark);
+        align-self: center;
+        align-items: center;
+}
+
+.botaoPopupSaida {
+        font-family: var(--sans);
+        font-weight: 600;
+        color: var(--card);
+
+        margin: 1.5rem 0.5rem 1.5rem 0.5rem;
+        padding: 0.5rem;
+        width: 6rem;
+        border-radius: 10px;
+
+        align-self: center;
+        align-items: center;
+        transition: filter 0.2s ease;
+}
+.botaoPopupSaida:hover{
+        cursor: pointer;
+        filter: brightness(85%);
+}
+.botaoPopupSaida_sair {
+        border: 2px solid #c2532a;
+        background-color: #c2532a;
+}
+.botaoPopupSaida_cancelar {
+        border: 2px solid var(--dry-sage);
+        background-color: var(--dry-sage);
+
+}

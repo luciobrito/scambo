@@ -61,7 +61,7 @@ public class UsuariosController : ControllerBase
     public async Task<IActionResult> AlterarFotoDePerfilUsuario(IFormFile imagem)
     {
         var usuarioLogado = _db.Usuarios.Find(User.AuthUserId());
-        string nomeArquivo = _servicoArmazenamento.EnviarArquivo(imagem, TipoArquivo.FotoPerfil);
+        string nomeArquivo = _servicoArmazenamento.EnviarArquivo(imagem);
         usuarioLogado?.UrlFotoPerfil = nomeArquivo;
         _db.SaveChanges();
         return Ok();

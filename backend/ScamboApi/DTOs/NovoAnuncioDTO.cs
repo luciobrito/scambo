@@ -7,5 +7,5 @@ public class NovoAnuncioDTO{
     public required string Descricao {get;set;}
     public required string EstadoConservacao {get;set;}
     public required string Modalidade {get;set;}
-    public required string Status {get;set;}
+    public required IFormFile Imagem {get;set;}
 }

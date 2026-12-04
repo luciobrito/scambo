@@ -1,0 +1,184 @@
+.pagina {
+    position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.headerStyle {
+    flex-shrink: 0;
+    padding: 1rem;
+    background-color: var(--card);
+    border-bottom: 1px solid var(--dry-sage);
+    position: relative;
+    display: flex;
+    align-items: center;
+    align-content: space-between;
+
+
+}
+
+.mainStyle {
+    flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  width: 100%;
+    width: 100%;
+    min-height: 100%;
+}
+
+.mainDesktop {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mainMobile {
+    display: flex;
+    flex-direction: column; 
+    min-height: 0;
+}
+
+.containerImagens {
+    display: flex;
+    flex-direction: column;
+    align-self: "center";
+    align-content: "center";
+    padding: 1rem;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.containerImagens_desktop {
+    display: flex;
+    align-self: center;
+    align-content: center;
+    border-right: 2px solid var(--dry-sage);
+    height: 100dvh;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.containerImagens_mobile {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.logoScambo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.botao {
+
+    border-radius: 10px;
+    max-height: fit-content;
+    max-width: fit-content;
+    padding: 1rem;
+    margin: 1rem;
+
+}
+
+.botaoVoltar {
+    margin: 0;
+    z-index: 1;
+    background-color: var(--card);
+    /* display: flex;
+    align-items: start;
+    align-self: center;
+    align-content: center; */
+    height: 2rem;
+    border: 1px solid var(--dry-sage);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    width: fit-content;
+    height: fit-content;
+    padding: 0.2rem;
+    box-sizing: border-box;
+    line-height: 1;
+
+
+    font-weight: lighter;
+    font-size: medium;
+    color: var(--dark);
+}
+
+.botaoVoltar:hover {
+    background-color: color-mix(in srgb, var(--card), rgb(0, 0, 0) 20%);
+    cursor: pointer;
+}
+
+.botaoVoltar svg {
+  flex-shrink: 0;
+}
+
+.botaoInteressado {
+        background-color: var(--sandy-brown);
+    color: var(--card);
+        display: flex;
+    align-self: center;
+    align-items: center;
+        height: 3rem;
+    border: 0px;
+
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: medium;
+}
+
+.botaoInteressado:hover {
+    background-color: color-mix(in srgb, var(--sandy-brown), rgb(151, 4, 102) 20%);
+    cursor: pointer;
+}
+
+.colunaInfo {
+    display: flex;
+    flex-direction: column;
+    align-self: "center";
+    align-content: "center";
+    padding: 1rem;
+    align-items: start;
+    align-content: center;
+}
+
+.containerInfo {
+    background-color: var(--card);
+    border-radius: 8px;
+    border: 2px solid var(--dry-sage);
+    margin: 0.3rem;
+    padding: 0.8rem;
+    width: 100%;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+
+}
+.containerInfo_header {
+    padding-bottom: 1.4rem;
+    align-items: start;
+    align-content: space-evenly;
+    max-height: fit-content;
+}
+
+.containerInfo_desc {
+    min-height: 63%;
+    align-items: start;
+    align-content: center;
+}
+
+.lblTextos {
+    font-family: var(--sans);
+    color: #2e3322;
+}
+
+.lblTitulo {
+    font-weight: 800;
+}
+
+.lblDescricao {
+    font-weight: 600;
+}

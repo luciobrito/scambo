@@ -25,5 +25,13 @@ namespace ScamboApi.Models
             else
                 return false;
         }
+        public bool ChatJaExistente(Chat chat)
+        {
+            if(chat.Anuncio.Id == Anuncio.Id 
+            && chat.Remetente.Id == Remetente.Id 
+            && chat.Anuncio.Anunciante.Id == Anuncio.Anunciante.Id)
+                return true;
+            else return false;
+        }
     }
 }

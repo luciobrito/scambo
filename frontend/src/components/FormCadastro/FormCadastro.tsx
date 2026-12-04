@@ -1,21 +1,43 @@
-import { InputField } from "./InputField";
+import { InputField } from "../InputField";
 import { useNavigate } from "react-router";
-import { fontes, cores } from "../lib/pallete";
+import { fontes, cores } from "../../lib/pallete";
 import styles from "./FormCadastro.module.css"
-import { useAuth } from "../hooks/useAuth";
-import Botao from "./Botao";
+import { useAuth } from "../../hooks/useAuth";
+import Botao from "../Botao";
 import "./FormCadastro.module.css"
+import { ToastNotification,showAllToasts, showErrorToast } from "../Toasts/ToastNotification";
+import InputFotoPerfil from "../InputFotoPerfil/InputFotoPerfil";
+import { useState, type SubmitEvent } from "react";
+
 interface FormCadastroProps {
     isDesktop: boolean
 };
 
 export default function FormCadastro({isDesktop}: FormCadastroProps) {
     const {handleCadastroInput, handleCadastro, isLoading, error} = useAuth()
+    const [termosAceitos, setTermosAceitos] = useState(false)
     const navigate = useNavigate();
 
+    const onSubmit = (e: SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault()
+        if(termosAceitos)
+            handleCadastro(e)
+        else
+            showErrorToast("É necessário aceitar os termos!")
+    }
+
     const form = (
-        
-        <form  onSubmit={handleCadastro} id="formCadastro" className={styles.mainFormsStyle}>
+        <>
+        <form  onSubmit={onSubmit} id="formCadastro" className={styles.mainFormsStyle}>
+
+            {/* Avatar */}
+            <div className={styles.divAvatar}>
+                <div className={styles.subdivAvatar}>
+                <InputFotoPerfil/>
+                </div>
+            </div>  
+            
+      
             <div className={isDesktop ? styles.gridForms1 : styles.gridForms2}>
                 
                 <InputField label="Nome completo" placeholder="Seu nome" name="nome"  onChange={handleCadastroInput}
@@ -38,8 +60,9 @@ export default function FormCadastro({isDesktop}: FormCadastroProps) {
                         <path d="M20 6 9 17l-5-5" />
                     </svg>} />
             </div>
+            
             <div className={styles.divDireitos}>
-                <input type="checkbox" name="" id="" />
+                <input type="checkbox" name="" id="" onChange={() => {setTermosAceitos(!termosAceitos)}}/>
                 <p style={{ fontFamily: fontes.sans, fontSize: 12, color: cores.palmLeaf, lineHeight: 1.6 }}>
                     Concordo com os{" "}
                     <span style={{ color: cores.sageGreen, fontWeight: 600 }}>Termos de Uso</span> e a{" "}
@@ -48,11 +71,11 @@ export default function FormCadastro({isDesktop}: FormCadastroProps) {
             </div>
             <div className={isDesktop ? styles.divBotoes1 : styles.divBotoes2}>
                 {isDesktop && (
-                <button onClick={() => navigate("/login")}
+                    <button type="button" onClick={() => navigate("/login")}
                     className={styles.btn}
                     style={{ fontFamily: fontes.sans, fontSize: 14, background: "transparent", color: cores.palmLeaf, border: `1.5px solid ${cores.drySage}`, cursor: "pointer" }}>
                     Já tenho conta
-                </button>
+                    </button>
                 )}
                 <Botao carregando={isLoading}  type="submit"  className={styles.btn} style={{ fontFamily: fontes.sans, fontSize: 15, background: cores.sandyBrown, color: "#fff", border: "none", cursor: "pointer", boxShadow: `0 6px 20px rgba(245,166,91,0.45)` }}>
                 Criar conta
@@ -62,19 +85,20 @@ export default function FormCadastro({isDesktop}: FormCadastroProps) {
                 {error}
             </div>
         </form>
+        </>
     );
 
     return form;
 }
-/*
-function submitForm(navigate: NavigateFunction ,nome: string, email: string, password: string, confPassword: string, termos: boolean) {
-    if(validarCampos(nome, email, password, confPassword, termos)){
-        navigate("/");
-    }
-    
-}
 
-function validarCampos(nome: string, email: string, password: string, confPassword: string, termos: boolean){
+// function submitForm(navigate: NavigateFunction ,nome: string, email: string, password: string, confPassword: string, termos: boolean) {
+//     if(validarCampos(nome, email, password, confPassword, termos)){
+//         navigate("/");
+//     }
+    
+// }
+
+function inputsValidos(nome: string, email: string, password: string, confPassword: string, termos: boolean){
     const formValido = (!(isCampoEmpty(nome) || isCampoEmpty(email) || isCampoEmpty(password) || isCampoEmpty(confPassword)) && termos)
     return formValido;
 }
@@ -83,4 +107,4 @@ function isCampoEmpty(input: string){
     return (input.trim().length == 0);
 }
 
-*/
+
