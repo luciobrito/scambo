@@ -9,6 +9,7 @@ export interface Anuncio {
     dataPublicacao : Date,
     status : string,
     anunciante : Usuario,
+    urlImagem : string,
 }
 
 export class AnuncioClass {

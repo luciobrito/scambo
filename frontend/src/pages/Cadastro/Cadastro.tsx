@@ -1,9 +1,11 @@
 import { useNavigate } from "react-router";
-import { cores, fontes } from "../../lib/pallete";
+import FormCadastro from "../../components/FormCadastro/FormCadastro";
+import HeaderMobile from "../../components/HeaderMobile/HeaderMobile";
 import { ScamboLogo } from "../../components/LogoScambo";
+import { ToastNotification } from "../../components/Toasts/ToastNotification";
 import { useIsDesktop } from "../../hooks/useIsDesktop";
+import { cores, fontes } from "../../lib/pallete";
 import styles from "./Cadastro.module.css";
-import FormCadastro from "../../components/FormCadastro";
 
 export default function Cadastro(){
   const navigate = useNavigate();
@@ -12,16 +14,7 @@ export default function Cadastro(){
     <div className={styles.divPrincipal} style={{background: cores.bg}}>
       {/* Cabeçalho + btn voltar BtnVoltar */}
       {!isDesktop && (
-        <div className={styles.divLogoMobile}>
-          <button onClick={() => navigate("/login")}
-            className={styles.btnCabecalhoMobile}
-            style={{ background: cores.card, border: `1.5px solid ${cores.drySage}` }}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={cores.dark} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M19 12H5M12 5l-7 7 7 7" />
-            </svg>
-          </button>
-          <ScamboLogo size={26} />
-        </div>
+        <HeaderMobile/>
       )}
 
       {/*Texto criar conta*/} 
@@ -37,28 +30,7 @@ export default function Cadastro(){
         </p>
       </div>
 
-      {/* Avatar */}
-      <div className={styles.divAvatar}>
-        <div className={styles.subdivAvatar}>
-          <div className={styles.iconFotoAvatar}
-            style={{ background: cores.drySage, border: `2.5px dashed ${cores.palmLeaf}` }}>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={cores.palmLeaf} strokeWidth="1.8" strokeLinecap="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="17 8 12 3 7 8" />
-              <line x1="12" y1="3" x2="12" y2="15" />
-            </svg>
-            <span style={{ fontFamily: fontes.sans, fontSize: 9, color: cores.palmLeaf, fontWeight: 700 }}>FOTO</span>
-          </div>
-          <div className={styles.btnAddFotoAvatar}
-            style={{ background: cores.sandyBrown }}>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round">
-              <path d="M12 5v14M5 12h14" />
-            </svg>
-          </div>
-        </div>
-      </div>
-
-     
+      <ToastNotification/> 
       <FormCadastro isDesktop={isDesktop}></FormCadastro>
       {!isDesktop && (
                 <p className="text-center" style={{fontFamily: fontes.sans, fontSize: 13, color: cores.palmLeaf }}>

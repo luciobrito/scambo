@@ -81,6 +81,10 @@
   border: 1.5px solid var(--dry-sage);
   border-radius: 1rem;
 }
+.botaoIcone:hover{
+    cursor: pointer;
+    filter: brightness(85%);
+}
 
 .botaoSair {
   display: flex;
@@ -100,6 +104,27 @@
   order: 5;
   width: 100%;
   padding: 14px;
+  font-weight: 700;
+  border-radius: 1rem;
+}
+.botaoAdicionarDoacao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 1rem 1.3rem;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6cae75;
+  background: rgba(136, 194, 42, 0.08);
+  border: 1.5px solid rgba(194, 83, 42, 0.2);
+  border-radius: 0.75rem;
+}
+
+.botaoAdicionarDoacaoMobile {
+  order: 5;
+  width: 100%;
+  padding: 0.6rem;
   font-weight: 700;
   border-radius: 1rem;
 }

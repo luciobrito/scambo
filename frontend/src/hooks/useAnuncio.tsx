@@ -1,6 +1,7 @@
 import axios from 'axios';
-import React, { useEffect, useState, type ChangeEvent, type SubmitEvent, type SubmitEventHandler } from 'react';
+import {  useEffect, useState, type ChangeEvent, type SubmitEvent } from 'react';
 import type { Usuario } from "../types/Usuario";
+import { showErrorToast, showSuccessToast } from '../components/Toasts/ToastNotification';
 
 interface IAnuncio {
     id?: number,
@@ -19,12 +20,15 @@ export function useAnuncio() {
 
     const handleCriarAnuncio = async (e : SubmitEvent<HTMLFormElement>, usuario: Usuario) => {
         e.preventDefault()
-        const formData = new FormData(e.currentTarget);
+        if(anuncioData?.titulo == '' || anuncioData?.descricao == '' || anuncioData?.estadoConservacao == '' || anuncioData?.modalidade == ''){
+            showErrorToast("Campos obrigatórios vazios!")
+            return
+        }
         setAnuncioData({
-            titulo: formData.get('titulo') as string,
-            descricao: formData.get('descricao') as string,
-            estadoConservacao: formData.get('estadoConservacao') as string,
-            modalidade: formData.get('modalidade') as string,
+            // titulo: anuncioData.titulo,
+            // descricao: anuncioData.descricao,
+            // estadoConservacao: anuncioData.estadoConservacao,
+            // modalidade: anuncioData.modalidade,
             dataPublicacao: new Date(),
             status: "aberto",
             anuncianteId: usuario.id,
@@ -39,13 +43,14 @@ export function useAnuncio() {
             //         })
             // }
             const request = await axios.post(import.meta.env.VITE_API_URL + "api/anuncio", anuncioData)
-            console.log(request.statusText)
+            showSuccessToast(request.statusText)
         }
         catch (error) {
             if(axios.isAxiosError(error)) {
                 console.log(error.code)
                 console.log(error.status)
             }
+            showErrorToast(error)
         }
         finally {
             setIsLoading(false)
@@ -56,23 +61,35 @@ export function useAnuncio() {
         const { name, value } = e.target;
         setAnuncioData((dadosMantidos) => ({ ...dadosMantidos, [name]: value }))
     }
+    const handleTextAreaInputCriarAnuncio = (e: ChangeEvent<HTMLTextAreaElement>) => {
+        const { name, value } = e.target;
+        setAnuncioData((dadosMantidos) => ({ ...dadosMantidos, [name]: value}))
+        console.log(name)
+        console.log(value)
+    }
     const handleSelectCriarAnuncio = (e: ChangeEvent<HTMLSelectElement>) => {
         console.log("Teste")
         const { name, value } = e.target;
         setAnuncioData((dadosMantidos) => ({ ...dadosMantidos, [name]: value }))
     }
-    // const defaultAnuncio:IAnuncio[] = []
-    // const App = () => {}
+    
+    const handleGetAnuncio = (id: number) => {
+        
+        useEffect(() => {
+            setAnuncioData({
+            id: id,
+            titulo: "formData.get('titulo') as string",
+            descricao: "formData.get('descricao') as string",
+            estadoConservacao: "formData.get('estadoConservacao') as string",
+            modalidade: "formData.get('modalidade') as string",
+            dataPublicacao: new Date(),
+            status: "aberto",
+            anuncianteId: 123,
+        })
+        }, []);
+        return anuncioData
+    }
 
-    // const [anuncios, setAnuncios]: [IAnuncio[], (posts: IAnuncio[]) => void] = React.useState(defaultAnuncio);
-    // const [loading, setLoading]: [boolean, (loading: boolean) => void] = React.useState<boolean>(true);
-    // const [error, setError]: [string, (error: string) => void] = React.useState("");
-
-    // React.useEffect(() => {
-    // axios
-    //     .post<IAnuncio[]>(import.meta.env.VITE_API_URL + "api/anuncio");
-    // }, []);
-
-    return {handleCriarAnuncio, handleInputCriarAnuncio, handleSelectCriarAnuncio, isLoading}
+    return {handleCriarAnuncio, handleInputCriarAnuncio, handleSelectCriarAnuncio, handleTextAreaInputCriarAnuncio, handleGetAnuncio, isLoading}
 }
 

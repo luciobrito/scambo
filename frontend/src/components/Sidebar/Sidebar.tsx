@@ -5,6 +5,7 @@ import { IconeChat, IconeInicio, IconePerfil, IconeSair } from "./IconesSidebar"
 import styles from "./Sidebar.module.css";
 import { useAuth } from "../../hooks/useAuth";
 import { useUserData } from "../../hooks/useUserData";
+import { useIsDesktop } from "../../hooks/useIsDesktop";
 
 /*
  * Navegação das telas /app (fixa à esquerda no desktop, barra inferior no mobile).
@@ -29,7 +30,7 @@ const ITENS_MENU: ItemMenu[] = [
 
 export default function Sidebar() {
     //const usuario = estado.status === 'sucesso' ? estado.dados : null;
-    
+    const isDesktop = useIsDesktop()
     const {logout} = useAuth()
     const {relatorioUsuario} = useUserData()
     // TODO(back-end): com a autenticação definida, encerrar a sessão antes de navegar
@@ -38,10 +39,11 @@ export default function Sidebar() {
     
     return (
         <aside className={styles.sidebar}>
+            {isDesktop && 
             <div className={styles.cabecalho}>
                 <span className={styles.logo}>Scambo</span>
                 <p className={styles.subtitulo}>Comunidade de doações</p>
-            </div>
+            </div>}
 
             <nav className={styles.menu} aria-label="Navegação principal">
                 {ITENS_MENU.map(item => item.destino
@@ -56,18 +58,19 @@ export default function Sidebar() {
                 )}
             </nav>
 
-            <div className={styles.usuario}>
-                <NavLink to="/app/profile" className={styles.usuarioPerfil} aria-label="Abrir meu perfil">
-                    <div className={styles.avatar} aria-hidden="true">{relatorioUsuario?.nome[0].toUpperCase()}</div>
-                    <div className={styles.usuarioTexto}>
-                        <p className={styles.usuarioNome}>{relatorioUsuario ? relatorioUsuario.nome : "Carregando..."}</p>
-                        {relatorioUsuario && <p className={styles.usuarioId}>{relatorioUsuario.email}</p>}
-                    </div>
-                </NavLink>
-                <button type="button" className={styles.botaoSair} onClick={logout} aria-label="Sair da conta" title="Sair">
-                    <IconeSair />
-                </button>
-            </div>
+            {isDesktop &&
+                <div className={styles.usuario}>
+                    <NavLink to="/app/profile" className={styles.usuarioPerfil} aria-label="Abrir meu perfil">
+                        <div className={styles.avatar} aria-hidden="true">{relatorioUsuario?.nome[0].toUpperCase()}</div>
+                        <div className={styles.usuarioTexto}>
+                            <p className={styles.usuarioNome}>{relatorioUsuario ? relatorioUsuario.nome : "Carregando..."}</p>
+                            {relatorioUsuario && <p className={styles.usuarioId}>{relatorioUsuario.email}</p>}
+                        </div>
+                    </NavLink>
+                    <button type="button" className={styles.botaoSair} onClick={logout} aria-label="Sair da conta" title="Sair">
+                        <IconeSair />
+                    </button>
+                </div>}
         </aside>
     );
 }
